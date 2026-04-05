@@ -16,7 +16,7 @@ import { Skeleton } from '../components/Skeleton';
 
 export const PortfolioView = ({ user }: { user: User }) => {
   const [loading, setLoading] = useState(true);
-  const [timeRange, setTimeRange] = useState('1Y');
+  const [timeRange, setTimeRange] = useState('MAX');
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 800);
@@ -158,7 +158,7 @@ export const PortfolioView = ({ user }: { user: User }) => {
                         )}
                       </td>
                       <td className="px-6 py-5 text-right">
-                        <span className={cn('text-xs font-bold', holding.return >= 0 ? 'text-[#22c55e]' : 'text-[#ef4444]')}>
+                        <span className={cn('text-xs font-bold', holding.return >= 0 ? 'text-green-500' : 'text-red-500')}>
                           {holding.return >= 0 ? '+' : ''}{holding.return}%
                         </span>
                       </td>

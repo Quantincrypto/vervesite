@@ -71,7 +71,7 @@ export const ReportsView = ({ user, reports }: { user: User, reports: Report[] }
               className="fixed inset-0 z-[70] flex items-center justify-center p-6"
               onClick={() => setLockedReport(null)}
             >
-              <div onClick={(e) => e.stopPropagation()} className="relative max-w-sm w-full h-64">
+              <div onClick={(e) => e.stopPropagation()} className="relative max-w-sm w-full min-h-64">
                 <UpgradeOverlay
                   title="Unlock this report"
                   description={lockedReport.company}
