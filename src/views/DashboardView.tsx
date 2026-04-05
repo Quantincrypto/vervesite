@@ -107,7 +107,13 @@ export const DashboardView = ({ user, commentary }: { user: User, commentary: Co
                     <h3 className="text-xl font-bold mb-3 text-text-emphasis">{post.title}</h3>
                     <p className="text-text-muted leading-relaxed">{post.content}</p>
                   </motion.article>
-                  {isBlurred && <UpgradeOverlay />}
+                  {isBlurred && <UpgradeOverlay
+                    title="Unlock this analysis"
+                    description={post.title}
+                    stat="Our portfolio is up +142.8% since inception."
+                    socialProof="14,292 members get the full breakdown"
+                    icon="📝"
+                  />}
                 </div>
               );
             })

@@ -61,7 +61,13 @@ export const EducationView = ({ user, posts }: { user: User, posts: EducationPos
                   )}
                 </AnimatePresence>
               </motion.article>
-              {isBlurred && <UpgradeOverlay />}
+              {isBlurred && <UpgradeOverlay
+                title="Unlock this lesson"
+                description={post.title}
+                stat="Part of our 10-lesson investment curriculum."
+                socialProof="2,100+ lessons completed by members"
+                icon="🎓"
+              />}
             </div>
           );
         })}

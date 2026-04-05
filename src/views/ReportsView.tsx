@@ -46,7 +46,13 @@ export const ReportsView = ({ user, reports }: { user: User, reports: Report[] }
                 <ChevronRight className="w-4 h-4 text-primary-cyan group-hover:translate-x-1 transition-transform" />
               </div>
             </motion.div>
-            {user.role === 'Free' && <UpgradeOverlay />}
+            {user.role === 'Free' && <UpgradeOverlay
+              title="Unlock this report"
+              description={report.company}
+              stat={`${report.sector} deep-dive — full analysis inside.`}
+              socialProof="47 members read this today"
+              icon="📑"
+            />}
           </div>
         ))}
       </div>

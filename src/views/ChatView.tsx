@@ -71,7 +71,13 @@ export const ChatView = ({ user, channels, messages, onSendMessage }: {
       <div className="flex-1 bg-card-bg rounded-2xl border border-border-divider/30 flex flex-col overflow-hidden relative">
         {isLocked ? (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-page-bg/40 backdrop-blur-md">
-            <UpgradeOverlay />
+            <UpgradeOverlay
+              title="Join the Inner Circle"
+              description="High-level strategy and private alpha"
+              stat="Our highest-conviction discussions happen here."
+              socialProof="847 paid members in this channel"
+              icon="👑"
+            />
           </div>
         ) : null}
 

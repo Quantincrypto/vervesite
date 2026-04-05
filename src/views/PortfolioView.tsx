@@ -142,7 +142,13 @@ export const PortfolioView = ({ user }: { user: User }) => {
               </tbody>
             </table>
           </div>
-          {user.role === 'Free' && <UpgradeOverlay />}
+          {user.role === 'Free' && <UpgradeOverlay
+            title="See our exact positions"
+            description="3 holdings currently generating +82–112% returns"
+            stat="Portfolio up +142.8% since inception."
+            socialProof="38 members bought in this week"
+            icon="📊"
+          />}
         </div>
         <p className="text-[10px] text-text-muted text-center uppercase tracking-widest font-bold">
           Data via Trading 212 API — last updated {new Date().toLocaleTimeString()}

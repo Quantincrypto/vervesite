@@ -86,7 +86,13 @@ export const LiveCallsView = ({ user, calls }: { user: User, calls: LiveCall[] }
               )}>
                 Join Live Zoom Meeting
               </button>
-              {user.role === 'Free' && <UpgradeOverlay />}
+              {user.role === 'Free' && <UpgradeOverlay
+                title="Join the live call"
+                description={nextCall.title}
+                stat="Weekly strategy sessions with the Verve team."
+                socialProof="14,292 members join live each week"
+                icon="📅"
+              />}
             </div>
           </div>
         </section>
@@ -109,7 +115,13 @@ export const LiveCallsView = ({ user, calls }: { user: User, calls: LiveCall[] }
                   </div>
                   <ChevronRight className="w-5 h-5 text-text-muted group-hover:text-primary-cyan transition-all" />
                 </div>
-                {isBlurred && <UpgradeOverlay />}
+                {isBlurred && <UpgradeOverlay
+                  title="Watch the replay"
+                  description={call.title}
+                  stat="Full session recordings available to paid members."
+                  socialProof="320 members watched this replay"
+                  icon="▶️"
+                />}
               </div>
             );
           })}
