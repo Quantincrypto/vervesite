@@ -2,14 +2,17 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronRight, X } from 'lucide-react';
 import { User, Report } from '../types';
-import { cn } from '../lib/cn';
 import { UpgradeOverlay } from '../components/UpgradeOverlay';
 
 export const ReportsView = ({ user, reports }: { user: User, reports: Report[] }) => {
   const [selectedReport, setSelectedReport] = useState<Report | null>(null);
+  const [lockedReport, setLockedReport] = useState<Report | null>(null);
 
   const handleReportClick = (report: Report) => {
-    if (user.role === 'Free') return;
+    if (user.role === 'Free') {
+      setLockedReport(report);
+      return;
+    }
     setSelectedReport(report);
   };
 
@@ -26,10 +29,7 @@ export const ReportsView = ({ user, reports }: { user: User, reports: Report[] }
             <motion.div
               whileHover={{ y: -4 }}
               onClick={() => handleReportClick(report)}
-              className={cn(
-                "bg-card-bg p-6 rounded-2xl border border-border-divider/30 hover:border-primary-cyan/50 transition-all cursor-pointer group shadow-lg h-full flex flex-col",
-                user.role === 'Free' && "blur-[2px]"
-              )}
+              className="bg-card-bg p-6 rounded-2xl border border-border-divider/30 hover:border-primary-cyan/50 transition-all cursor-pointer group shadow-lg h-full flex flex-col"
             >
               <div className="flex justify-between items-start mb-6">
                 <span className="bg-primary-cyan/10 text-primary-cyan text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-md">
@@ -42,20 +42,48 @@ export const ReportsView = ({ user, reports }: { user: User, reports: Report[] }
               </h3>
               <p className="text-text-muted text-sm mb-6 flex-grow">{report.description}</p>
               <div className="flex items-center justify-between pt-4 border-t border-border-divider/10">
-                <span className="text-xs text-text-muted font-bold uppercase tracking-widest">Read Analysis</span>
+                {user.role === 'Free' ? (
+                  <span className="text-xs text-text-muted font-bold uppercase tracking-widest">🔒 Paid only</span>
+                ) : (
+                  <span className="text-xs text-text-muted font-bold uppercase tracking-widest">Read Analysis</span>
+                )}
                 <ChevronRight className="w-4 h-4 text-primary-cyan group-hover:translate-x-1 transition-transform" />
               </div>
             </motion.div>
-            {user.role === 'Free' && <UpgradeOverlay
-              title="Unlock this report"
-              description={report.company}
-              stat={`${report.sector} deep-dive — full analysis inside.`}
-              socialProof="47 members read this today"
-              icon="📑"
-            />}
           </div>
         ))}
       </div>
+
+      <AnimatePresence>
+        {lockedReport && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setLockedReport(null)}
+              className="fixed inset-0 bg-page-bg/60 backdrop-blur-sm z-[60]"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="fixed inset-0 z-[70] flex items-center justify-center p-6"
+              onClick={() => setLockedReport(null)}
+            >
+              <div onClick={(e) => e.stopPropagation()} className="relative max-w-sm w-full h-64">
+                <UpgradeOverlay
+                  title="Unlock this report"
+                  description={lockedReport.company}
+                  stat={`${lockedReport.sector} deep-dive — full analysis inside.`}
+                  socialProof="47 members read this today"
+                  icon="📑"
+                />
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {selectedReport && (
