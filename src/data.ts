@@ -1,4 +1,4 @@
-import { CommentaryPost, Report, EducationPost, LiveCall, Member, Holding, ForumChannel, ChatMessage } from './types';
+import { CommentaryPost, Report, EducationPost, LiveCall, Member, Holding, ForumChannel, ChatMessage, Algorithm, Notification } from './types';
 
 export const MOCK_CHANNELS: ForumChannel[] = [
   { id: 'general', name: 'General Discussion', description: 'Main hub for all members to discuss markets.', icon: 'MessageSquare', isPrivate: false },
@@ -140,4 +140,91 @@ export const CHART_DATA = [
   { name: 'Oct', value: 150 },
   { name: 'Nov', value: 145 },
   { name: 'Dec', value: 160 },
+];
+
+export const MOCK_ALGORITHMS: Algorithm[] = [
+  {
+    id: '1',
+    name: 'Momentum Screener v2',
+    description: 'Identifies large-cap tech breakouts using volume-weighted momentum across 20/50 day crossovers.',
+    universe: 'Large-cap tech',
+    updatedAt: '2h ago',
+    hitRate: 74,
+    return30d: 31.2,
+    signalCount: 47,
+    signal: {
+      status: 'BUY',
+      ticker: 'NVDA',
+      direction: 'Strong Buy',
+      entry: '$840–$860',
+      target: '$940',
+      stop: '$810',
+      note: 'Blackwell supply chain checks confirm sustained demand. Volume breakout confirmed on daily.'
+    }
+  },
+  {
+    id: '2',
+    name: 'RSI Divergence Alert',
+    description: 'Detects bearish and bullish RSI divergence across all sectors before price reversal.',
+    universe: 'All sectors',
+    updatedAt: '4h ago',
+    hitRate: 68,
+    return30d: 18.4,
+    signalCount: 31,
+    signal: {
+      status: 'WATCH',
+      ticker: 'TSLA',
+      direction: 'Caution',
+      entry: 'Wait for $185 confirmation',
+      target: '$210',
+      stop: '$172',
+      note: 'Bearish divergence forming on 4H. Do not enter until daily close above $185.'
+    }
+  },
+  {
+    id: '3',
+    name: 'Macro Rotation Model',
+    description: 'Tracks sector rotation signals using yield curve, DXY, and commodities correlation.',
+    universe: 'Sector ETFs',
+    updatedAt: '1d ago',
+    hitRate: 81,
+    return30d: 9.6,
+    signalCount: 12,
+    signal: {
+      status: 'SELL',
+      ticker: 'XLE',
+      direction: 'Reduce Exposure',
+      entry: 'Already positioned — reduce here',
+      target: 'Exit $85',
+      stop: '$91',
+      note: 'OPEC+ uncertainty + DXY strength = headwind for energy. Rotate into semis.'
+    }
+  }
+];
+
+export const MOCK_NOTIFICATIONS: Notification[] = [
+  {
+    id: '1',
+    icon: '📊',
+    title: 'New report published',
+    body: 'The Neural Sovereign — AI Infrastructure deep dive is now live.',
+    isPaid: true,
+    timestamp: '2h ago'
+  },
+  {
+    id: '2',
+    icon: '📅',
+    title: 'Live call in 2 days',
+    body: 'Global Strategy Session — join 14,292 members live on Zoom.',
+    isPaid: false,
+    timestamp: '5h ago'
+  },
+  {
+    id: '3',
+    icon: '✦',
+    title: "Today's AI brief is ready",
+    body: 'Semiconductor momentum + Fed minutes preview — top 3 stories.',
+    isPaid: false,
+    timestamp: '8h ago'
+  }
 ];
