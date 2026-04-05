@@ -1,3 +1,4 @@
+import { cn } from '../lib/cn';
 import { motion } from 'motion/react';
 
 export const KPICard = ({ title, value, label, icon: Icon, delay = 0 }: { title: string, value: string, label: string, icon: any, delay?: number }) => (
