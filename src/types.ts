@@ -72,3 +72,64 @@ export interface ChatMessage {
   timestamp: string;
   isMe?: boolean;
 }
+
+export interface WatchlistItem {
+  symbol: string;
+  name: string;
+  sector: string;
+  price: number;
+  change: number; // daily % change
+}
+
+export interface OnboardingProfile {
+  experience: 'beginner' | 'intermediate' | 'experienced';
+  sectors: string[];
+  goal: 'grow' | 'beat-index' | 'learn';
+}
+
+export interface AlgorithmSignal {
+  status: 'BUY' | 'SELL' | 'WATCH' | 'HOLD';
+  ticker: string;
+  direction: string;
+  entry: string;
+  target: string;
+  stop: string;
+  note: string;
+}
+
+export interface Algorithm {
+  id: string;
+  name: string;
+  description: string;
+  universe: string;
+  updatedAt: string;
+  hitRate: number;
+  return30d: number;
+  signalCount: number;
+  signal: AlgorithmSignal;
+}
+
+export interface Notification {
+  id: string;
+  icon: string;
+  title: string;
+  body: string;
+  isPaid: boolean;
+  timestamp: string;
+}
+
+export interface AIStory {
+  emoji: string;
+  headline: string;
+  detail: string;
+}
+
+export interface AISector {
+  name: string;
+  change: number;
+}
+
+export interface AIBriefData {
+  stories: AIStory[];
+  sectors: AISector[];
+}
