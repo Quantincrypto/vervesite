@@ -79,22 +79,22 @@ export const LiveCallsView = ({ user, calls }: { user: User, calls: LiveCall[] }
               ))}
             </div>
 
-            <div className="relative pt-4">
+            <div className="pt-4">
               <button className={cn(
                 "w-full md:w-auto px-10 py-4 rounded-xl font-black text-lg tracking-tight transition-all",
                 user.role === 'Free' ? "bg-sidebar-bg text-text-muted blur-[2px] pointer-events-none" : "bg-primary-cyan hover:bg-accent-hover text-page-bg shadow-lg shadow-primary-cyan/20"
               )}>
                 Join Live Zoom Meeting
               </button>
-              {user.role === 'Free' && <UpgradeOverlay
-                title="Join the live call"
-                description={nextCall.title}
-                stat="Weekly strategy sessions with the Verve team."
-                socialProof="14,292 members join live each week"
-                icon="📅"
-              />}
             </div>
           </div>
+          {user.role === 'Free' && <UpgradeOverlay
+            title="Join the live call"
+            description={nextCall.title}
+            stat="Weekly strategy sessions with the Verve team."
+            socialProof="14,292 members join live each week"
+            icon="📅"
+          />}
         </section>
       )}
 

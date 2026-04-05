@@ -69,17 +69,15 @@ export const ChatView = ({ user, channels, messages, onSendMessage }: {
 
       {/* Chat Area */}
       <div className="flex-1 bg-card-bg rounded-2xl border border-border-divider/30 flex flex-col overflow-hidden relative">
-        {isLocked ? (
-          <div className="absolute inset-0 z-20 flex items-center justify-center bg-page-bg/40 backdrop-blur-md">
-            <UpgradeOverlay
-              title="Join the Inner Circle"
-              description="High-level strategy and private alpha"
-              stat="Our highest-conviction discussions happen here."
-              socialProof="847 paid members in this channel"
-              icon="👑"
-            />
-          </div>
-        ) : null}
+        {isLocked && (
+          <UpgradeOverlay
+            title="Join the Inner Circle"
+            description="High-level strategy and private alpha"
+            stat="Our highest-conviction discussions happen here."
+            socialProof="847 paid members in this channel"
+            icon="👑"
+          />
+        )}
 
         <div className="p-4 border-b border-border-divider/30 flex justify-between items-center bg-sidebar-bg/30">
           <div>
