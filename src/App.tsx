@@ -15,6 +15,7 @@ import {
   Settings,
   LogOut,
   Bell,
+  Search,
   ChevronLeft,
   ChevronRight,
   Menu,
@@ -25,6 +26,7 @@ import {
 import { Logo } from './components/Logo';
 import { OnboardingModal } from './components/OnboardingModal';
 import { NotificationsPanel } from './components/NotificationsPanel';
+import { SearchOverlay } from './components/SearchOverlay';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import {
   User,
@@ -87,6 +89,7 @@ export default function App() {
 
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications] = useState<Notification[]>(MOCK_NOTIFICATIONS);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const [onboarded, setOnboarded] = useLocalStorage<boolean>('verve_onboarded', false);
   const [profile, setProfile] = useLocalStorage<OnboardingProfile | null>('verve_profile', null);
@@ -101,6 +104,17 @@ export default function App() {
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setSearchOpen((o) => !o);
+      }
+    };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
   }, []);
 
   const handleLogin = (userData: User) => {
@@ -269,6 +283,12 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-6">
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="text-text-muted hover:text-text-emphasis transition-colors"
+            >
+              <Search className="w-5 h-5" />
+            </button>
             <div className="relative">
               <button
                 onClick={() => setNotifOpen((o) => !o)}
@@ -336,6 +356,18 @@ export default function App() {
           ))}
         </nav>
       )}
+
+      <AnimatePresence>
+        {searchOpen && (
+          <SearchOverlay
+            user={user}
+            reports={reports}
+            education={education}
+            commentary={commentary}
+            onClose={() => setSearchOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
