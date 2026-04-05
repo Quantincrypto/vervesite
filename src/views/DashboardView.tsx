@@ -17,6 +17,7 @@ import { UpgradeOverlay } from '../components/UpgradeOverlay';
 import { KPICard } from '../components/KPICard';
 import { Skeleton } from '../components/Skeleton';
 import { WatchlistWidget } from '../components/WatchlistWidget';
+import { AIMarketBrief } from '../components/AIMarketBrief';
 
 export const DashboardView = ({ user, commentary, profile }: { user: User, commentary: CommentaryPost[], profile: OnboardingProfile | null }) => {
   const [loading, setLoading] = useState(true);
@@ -44,6 +45,8 @@ export const DashboardView = ({ user, commentary, profile }: { user: User, comme
       </div>
 
       <WatchlistWidget user={user} />
+
+      <AIMarketBrief />
 
       <section className="bg-card-bg p-8 rounded-2xl border border-border-divider/30">
         <div className="flex justify-between items-center mb-8">
