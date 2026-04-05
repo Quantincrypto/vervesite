@@ -16,6 +16,7 @@ import { cn } from '../lib/cn';
 import { UpgradeOverlay } from '../components/UpgradeOverlay';
 import { KPICard } from '../components/KPICard';
 import { Skeleton } from '../components/Skeleton';
+import { WatchlistWidget } from '../components/WatchlistWidget';
 
 export const DashboardView = ({ user, commentary, profile }: { user: User, commentary: CommentaryPost[], profile: OnboardingProfile | null }) => {
   const [loading, setLoading] = useState(true);
@@ -41,6 +42,8 @@ export const DashboardView = ({ user, commentary, profile }: { user: User, comme
         <KPICard title="This Month" value="+$12,400" label="Profit" icon={Calendar} delay={0.2} />
         <KPICard title="Community Members" value="14,292" label="Active" icon={Users} delay={0.3} />
       </div>
+
+      <WatchlistWidget user={user} />
 
       <section className="bg-card-bg p-8 rounded-2xl border border-border-divider/30">
         <div className="flex justify-between items-center mb-8">
@@ -125,14 +128,6 @@ export const DashboardView = ({ user, commentary, profile }: { user: User, comme
         </div>
       </section>
 
-      {user.role === 'Free' && (
-        <div className="bg-primary-cyan/10 border border-primary-cyan/20 p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-text-emphasis font-medium">Free members see the scoreboard. Paid members see the game plan.</p>
-          <button className="px-6 py-3 bg-primary-cyan hover:bg-accent-hover text-page-bg font-bold rounded-xl transition-all">
-            Upgrade Now
-          </button>
-        </div>
-      )}
     </div>
   );
 };
