@@ -10,14 +10,14 @@ import {
   CartesianGrid,
   Tooltip,
 } from 'recharts';
-import { User, CommentaryPost } from '../types';
+import { User, CommentaryPost, OnboardingProfile } from '../types';
 import { CHART_DATA } from '../data';
 import { cn } from '../lib/cn';
 import { UpgradeOverlay } from '../components/UpgradeOverlay';
 import { KPICard } from '../components/KPICard';
 import { Skeleton } from '../components/Skeleton';
 
-export const DashboardView = ({ user, commentary }: { user: User, commentary: CommentaryPost[] }) => {
+export const DashboardView = ({ user, commentary, profile }: { user: User, commentary: CommentaryPost[], profile: OnboardingProfile | null }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -29,7 +29,11 @@ export const DashboardView = ({ user, commentary }: { user: User, commentary: Co
     <div className="space-y-10">
       <header>
         <h2 className="text-3xl font-bold text-text-emphasis">Dashboard</h2>
-        <p className="text-text-muted">Welcome back, {user.name}. Here's what's happening today.</p>
+        <p className="text-text-muted">
+          {profile?.sectors.length
+            ? `Welcome back. Here's what's moving in ${profile.sectors.slice(0, 2).join(' & ')} today.`
+            : `Welcome back, ${user.name}. Here's what's happening today.`}
+        </p>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

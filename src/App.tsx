@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 
 import { Logo } from './components/Logo';
+import { OnboardingModal } from './components/OnboardingModal';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import {
   User,
   UserRole,
@@ -32,7 +34,8 @@ import {
   Member,
   Holding,
   ForumChannel,
-  ChatMessage
+  ChatMessage,
+  OnboardingProfile
 } from './types';
 import {
   MOCK_COMMENTARY,
@@ -72,6 +75,14 @@ export default function App() {
   const [calls, setCalls] = useState<LiveCall[]>(MOCK_CALLS);
   const [channels] = useState<ForumChannel[]>(MOCK_CHANNELS);
   const [messages, setMessages] = useState<ChatMessage[]>(MOCK_MESSAGES);
+
+  const [onboarded, setOnboarded] = useLocalStorage<boolean>('verve_onboarded', false);
+  const [profile, setProfile] = useLocalStorage<OnboardingProfile | null>('verve_profile', null);
+
+  const handleOnboardingComplete = (p: OnboardingProfile) => {
+    setProfile(p);
+    setOnboarded(true);
+  };
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -122,7 +133,7 @@ export default function App() {
 
   const renderView = () => {
     switch (currentView) {
-      case 'Dashboard': return <DashboardView user={user} commentary={commentary} />;
+      case 'Dashboard': return <DashboardView user={user} commentary={commentary} profile={profile} />;
       case 'Portfolio': return <PortfolioView user={user} />;
       case 'Reports': return <ReportsView user={user} reports={reports} />;
       case 'Education': return <EducationView user={user} posts={education} />;
@@ -136,12 +147,16 @@ export default function App() {
           setNextCall={(updated: LiveCall) => setCalls(calls.map(c => c.id === updated.id ? updated : c))}
         />
       );
-      default: return <DashboardView user={user} commentary={commentary} />;
+      default: return <DashboardView user={user} commentary={commentary} profile={profile} />;
     }
   };
 
   return (
     <div className="min-h-screen bg-page-bg flex flex-col md:flex-row">
+      {user && user.role !== 'Admin' && !onboarded && (
+        <OnboardingModal onComplete={handleOnboardingComplete} />
+      )}
+
       {/* Sidebar - Desktop */}
       {!isMobile && (
         <motion.aside
