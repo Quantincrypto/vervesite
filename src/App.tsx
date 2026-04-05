@@ -50,6 +50,7 @@ import {
 } from './data';
 import { cn } from './lib/cn';
 
+import { SidebarUpgradeWidget } from './components/SidebarUpgradeWidget';
 import { LoginView } from './views/LoginView';
 import { DashboardView } from './views/DashboardView';
 import { PortfolioView } from './views/PortfolioView';
@@ -218,6 +219,8 @@ export default function App() {
             >
               {sidebarCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
             </button>
+
+            {user.role === 'Free' && !sidebarCollapsed && <SidebarUpgradeWidget />}
 
             <div className="flex items-center gap-3 p-2">
               <div className="w-8 h-8 rounded-full bg-primary-cyan/20 flex items-center justify-center text-primary-cyan font-bold text-xs">
