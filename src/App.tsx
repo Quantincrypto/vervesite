@@ -24,6 +24,7 @@ import {
 
 import { Logo } from './components/Logo';
 import { OnboardingModal } from './components/OnboardingModal';
+import { NotificationsPanel } from './components/NotificationsPanel';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import {
   User,
@@ -37,7 +38,8 @@ import {
   ForumChannel,
   ChatMessage,
   OnboardingProfile,
-  Algorithm
+  Algorithm,
+  Notification
 } from './types';
 import {
   MOCK_COMMENTARY,
@@ -49,7 +51,8 @@ import {
   CHART_DATA,
   MOCK_CHANNELS,
   MOCK_MESSAGES,
-  MOCK_ALGORITHMS
+  MOCK_ALGORITHMS,
+  MOCK_NOTIFICATIONS
 } from './data';
 import { cn } from './lib/cn';
 
@@ -81,6 +84,9 @@ export default function App() {
   const [channels] = useState<ForumChannel[]>(MOCK_CHANNELS);
   const [messages, setMessages] = useState<ChatMessage[]>(MOCK_MESSAGES);
   const [algorithms, setAlgorithms] = useState<Algorithm[]>(MOCK_ALGORITHMS);
+
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications] = useState<Notification[]>(MOCK_NOTIFICATIONS);
 
   const [onboarded, setOnboarded] = useLocalStorage<boolean>('verve_onboarded', false);
   const [profile, setProfile] = useLocalStorage<OnboardingProfile | null>('verve_profile', null);
@@ -263,10 +269,26 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-6">
-            <button className="relative text-text-muted hover:text-text-emphasis transition-colors">
-              <Bell className="w-5 h-5" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-primary-cyan rounded-full border-2 border-page-bg" />
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => setNotifOpen((o) => !o)}
+                className="relative text-text-muted hover:text-text-emphasis transition-colors"
+              >
+                <Bell className="w-5 h-5" />
+                {notifications.length > 0 && (
+                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-primary-cyan rounded-full border-2 border-page-bg" />
+                )}
+              </button>
+              <AnimatePresence>
+                {notifOpen && (
+                  <NotificationsPanel
+                    user={user}
+                    notifications={notifications}
+                    onClose={() => setNotifOpen(false)}
+                  />
+                )}
+              </AnimatePresence>
+            </div>
             <div className="flex items-center gap-3">
               <div className="text-right hidden sm:block">
                 <p className="text-xs font-bold text-text-emphasis">{user.name}</p>
