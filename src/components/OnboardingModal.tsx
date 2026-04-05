@@ -20,7 +20,7 @@ export const OnboardingModal = ({ onComplete }: OnboardingModalProps) => {
     setSectors((prev) => prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]);
 
   const handleFinish = () => {
-    if (!experience || !goal) return;
+    if (!experience || !goal || sectors.length === 0) return;
     onComplete({ experience, sectors, goal });
   };
 
