@@ -18,8 +18,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Menu,
-  X,
-  Search
+  X
 } from 'lucide-react';
 
 import { Logo } from './components/Logo';
@@ -132,10 +131,8 @@ export default function App() {
       case 'Admin Panel': return (
         <AdminPanelView
           commentary={commentary} setCommentary={setCommentary}
-          reports={reports} setReports={setReports}
-          education={education} setEducation={setEducation}
           members={members} setMembers={setMembers}
-          nextCall={calls.find(c => !c.isPast)!}
+          nextCall={calls.find(c => !c.isPast) ?? calls[0]}
           setNextCall={(updated: LiveCall) => setCalls(calls.map(c => c.id === updated.id ? updated : c))}
         />
       );

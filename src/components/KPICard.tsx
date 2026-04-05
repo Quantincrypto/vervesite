@@ -1,7 +1,8 @@
+import { LucideIcon } from 'lucide-react';
 import { cn } from '../lib/cn';
 import { motion } from 'motion/react';
 
-export const KPICard = ({ title, value, label, icon: Icon, delay = 0 }: { title: string, value: string, label: string, icon: any, delay?: number }) => (
+export const KPICard = ({ title, value, label, icon: Icon, delay = 0 }: { title: string, value: string, label: string, icon: LucideIcon, delay?: number }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}

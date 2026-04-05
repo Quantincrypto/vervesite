@@ -1,30 +1,22 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CommentaryPost, Report, EducationPost, Member, LiveCall } from '../types';
+import { CommentaryPost, Member, LiveCall } from '../types';
 import { cn } from '../lib/cn';
 
 export const AdminPanelView = ({
   commentary,
   setCommentary,
-  reports,
-  setReports,
-  education,
-  setEducation,
   members,
   setMembers,
   nextCall,
   setNextCall
 }: {
   commentary: CommentaryPost[],
-  setCommentary: any,
-  reports: Report[],
-  setReports: any,
-  education: EducationPost[],
-  setEducation: any,
+  setCommentary: React.Dispatch<React.SetStateAction<CommentaryPost[]>>,
   members: Member[],
-  setMembers: any,
+  setMembers: React.Dispatch<React.SetStateAction<Member[]>>,
   nextCall: LiveCall,
-  setNextCall: any
+  setNextCall: React.Dispatch<React.SetStateAction<LiveCall>> | ((updated: LiveCall) => void)
 }) => {
   const [activeTab, setActiveTab] = useState('Tracker');
   const [paidCount, setPaidCount] = useState(52);
@@ -66,10 +58,6 @@ export const AdminPanelView = ({
       m.id === id ? { ...m, role: m.role === 'Free' ? 'Paid' : 'Free' } : m
     ));
   };
-
-  // Suppress unused variable warnings for setReports and setEducation
-  void setReports;
-  void setEducation;
 
   return (
     <div className="space-y-10">
