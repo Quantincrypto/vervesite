@@ -18,7 +18,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Menu,
-  X
+  X,
+  Cpu
 } from 'lucide-react';
 
 import { Logo } from './components/Logo';
@@ -35,7 +36,8 @@ import {
   Holding,
   ForumChannel,
   ChatMessage,
-  OnboardingProfile
+  OnboardingProfile,
+  Algorithm
 } from './types';
 import {
   MOCK_COMMENTARY,
@@ -46,7 +48,8 @@ import {
   MOCK_HOLDINGS,
   CHART_DATA,
   MOCK_CHANNELS,
-  MOCK_MESSAGES
+  MOCK_MESSAGES,
+  MOCK_ALGORITHMS
 } from './data';
 import { cn } from './lib/cn';
 
@@ -59,6 +62,7 @@ import { EducationView } from './views/EducationView';
 import { ChatView } from './views/ChatView';
 import { LiveCallsView } from './views/LiveCallsView';
 import { AdminPanelView } from './views/AdminPanelView';
+import { AlgorithmsView } from './views/AlgorithmsView';
 
 // --- Main App ---
 
@@ -76,6 +80,7 @@ export default function App() {
   const [calls, setCalls] = useState<LiveCall[]>(MOCK_CALLS);
   const [channels] = useState<ForumChannel[]>(MOCK_CHANNELS);
   const [messages, setMessages] = useState<ChatMessage[]>(MOCK_MESSAGES);
+  const [algorithms, setAlgorithms] = useState<Algorithm[]>(MOCK_ALGORITHMS);
 
   const [onboarded, setOnboarded] = useLocalStorage<boolean>('verve_onboarded', false);
   const [profile, setProfile] = useLocalStorage<OnboardingProfile | null>('verve_profile', null);
@@ -123,6 +128,7 @@ export default function App() {
     { id: 'Dashboard', icon: LayoutDashboard },
     { id: 'Portfolio', icon: Briefcase },
     { id: 'Reports', icon: FileText },
+    { id: 'Algorithms', icon: Cpu },
     { id: 'Education', icon: GraduationCap },
     { id: 'Chat', icon: MessageSquare },
     { id: 'Live Calls', icon: Radio },
@@ -137,6 +143,7 @@ export default function App() {
       case 'Dashboard': return <DashboardView user={user} commentary={commentary} profile={profile} />;
       case 'Portfolio': return <PortfolioView user={user} />;
       case 'Reports': return <ReportsView user={user} reports={reports} />;
+      case 'Algorithms': return <AlgorithmsView user={user} algorithms={algorithms} />;
       case 'Education': return <EducationView user={user} posts={education} />;
       case 'Chat': return <ChatView user={user} channels={channels} messages={messages} onSendMessage={handleSendMessage} />;
       case 'Live Calls': return <LiveCallsView user={user} calls={calls} />;

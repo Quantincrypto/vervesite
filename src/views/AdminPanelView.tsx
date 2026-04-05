@@ -81,7 +81,7 @@ export const AdminPanelView = ({
       </header>
 
       <div className="flex gap-4 border-b border-border-divider/30 pb-px">
-        {['Tracker', 'Members', 'Content', 'Calls'].map((tab) => (
+        {['Tracker', 'Members', 'Content', 'Calls', 'Algorithms'].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -323,6 +323,72 @@ export const AdminPanelView = ({
                 className="w-full py-4 bg-primary-cyan hover:bg-accent-hover text-page-bg font-bold rounded-xl transition-all shadow-lg shadow-primary-cyan/20"
               >
                 Save Schedule
+              </button>
+            </div>
+          </motion.div>
+        )}
+        {activeTab === 'Algorithms' && (
+          <motion.div
+            key="algorithms"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="max-w-2xl"
+          >
+            <div className="bg-card-bg p-8 rounded-2xl border border-border-divider/30 space-y-6">
+              <h3 className="text-xl font-bold text-text-emphasis">Publish Algorithm Signal</h3>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Name</label>
+                  <input type="text" className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none" placeholder="Momentum Screener v2" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Universe</label>
+                  <input type="text" className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none" placeholder="Large-cap tech" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Description</label>
+                <input type="text" className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none" placeholder="Identifies breakouts using volume-weighted momentum..." />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Signal Status</label>
+                  <select className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none">
+                    <option>BUY</option>
+                    <option>SELL</option>
+                    <option>WATCH</option>
+                    <option>HOLD</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Ticker</label>
+                  <input type="text" className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none" placeholder="NVDA" />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Entry</label>
+                  <input type="text" className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none" placeholder="$840–$860" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Target</label>
+                  <input type="text" className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none" placeholder="$940" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Stop</label>
+                  <input type="text" className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none" placeholder="$810" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[13px] font-bold uppercase tracking-widest text-text-muted ml-1">Note</label>
+                <textarea className="w-full bg-page-bg border-none rounded-xl p-4 text-text-primary focus:ring-2 focus:ring-primary-cyan outline-none min-h-[80px]" placeholder="Analyst note for this signal..." />
+              </div>
+              <button
+                onClick={() => showSuccess('Algorithm Published ✓')}
+                className="w-full py-4 bg-primary-cyan hover:bg-accent-hover text-page-bg font-bold rounded-xl transition-all shadow-lg shadow-primary-cyan/20"
+              >
+                Publish Algorithm Signal
               </button>
             </div>
           </motion.div>
