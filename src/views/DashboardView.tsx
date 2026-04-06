@@ -8,6 +8,9 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
+  PieChart,
+  Pie,
+  Cell,
 } from 'recharts';
 import { User, CommentaryPost } from '../types';
 import { CHART_DATA, SP500_DATA, MOCK_COMMENTARY, MOCK_REPORTS, MOCK_CALLS, MOCK_HOLDINGS } from '../data';
@@ -323,6 +326,221 @@ export const DashboardView = ({ user, commentary }: { user: User; commentary: Co
             </div>
           ))}
         </div>
+      </section>
+
+      {/* ── 6. RESEARCH & COMMENTARY ── */}
+      <section>
+        <div className="flex justify-between items-center mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-1 h-4 bg-primary-container" />
+            <h3 className="font-headline text-xs font-bold uppercase tracking-wider text-on-surface">
+              RESEARCH & COMMENTARY
+            </h3>
+          </div>
+          <span className="font-headline text-[9px] text-outline tracking-widest">[SEC_BRIEF: B-02]</span>
+        </div>
+        <div className="space-y-2">
+          {/* Commentary post 1 — always visible */}
+          {commentary.slice(0, 1).map((post) => (
+            <div key={post.id} className="bg-surface-container border-l-2 border-l-primary/20 hover:border-l-primary-container p-4 relative corner-bracket transition-colors">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-8 h-8 bg-surface-high border border-primary/20 flex items-center justify-center font-headline font-bold text-xs text-primary-container flex-shrink-0">
+                  {post.author[0]}
+                </div>
+                <div>
+                  <p className="font-headline text-xs font-bold text-on-surface">{post.author}</p>
+                  <p className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-outline">Lead Analyst</p>
+                </div>
+                <span className="ml-auto font-headline text-[9px] text-outline">{post.date}</span>
+                <span className="font-headline text-[9px] font-bold uppercase tracking-widest text-primary-container bg-primary-container/10 border border-primary-container/15 px-2 py-0.5">Macro</span>
+              </div>
+              <h4 className="font-headline text-sm font-bold uppercase tracking-tight text-on-surface mb-2">{post.title}</h4>
+              <p className="text-xs text-on-surface-variant leading-relaxed">{post.content}</p>
+            </div>
+          ))}
+
+          {/* First report — always visible */}
+          {MOCK_REPORTS.slice(0, 1).map((report) => (
+            <div key={report.id} className="bg-surface-container border-l-2 border-l-primary/20 hover:border-l-primary-container p-4 relative corner-bracket transition-colors">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-headline text-[9px] font-bold uppercase tracking-widest text-tertiary bg-tertiary/10 border border-tertiary/15 px-2 py-0.5">{report.sector}</span>
+                <span className="font-headline text-[9px] text-outline">{report.date}</span>
+              </div>
+              <h4 className="font-headline text-sm font-bold uppercase tracking-tight text-on-surface mb-2">{report.company}</h4>
+              <p className="text-xs text-on-surface-variant leading-relaxed">{report.description}</p>
+            </div>
+          ))}
+
+          {/* Locked: remaining commentary + reports */}
+          {(commentary.length > 1 || MOCK_REPORTS.length > 1) && (
+            <div className="relative">
+              <div className="bg-surface-container border-l-2 border-l-primary/10 p-4 relative corner-bracket opacity-30 blur-sm pointer-events-none select-none">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-8 h-8 bg-surface-high border border-outline/20 flex-shrink-0" />
+                  <div>
+                    <div className="w-24 h-2.5 bg-surface-high" />
+                    <div className="w-16 h-2 bg-surface-high/60 mt-1" />
+                  </div>
+                </div>
+                <div className="w-3/4 h-3 bg-surface-high mb-2" />
+                <div className="space-y-1.5">
+                  <div className="w-full h-2 bg-surface-high/60" />
+                  <div className="w-5/6 h-2 bg-surface-high/60" />
+                  <div className="w-4/6 h-2 bg-surface-high/60" />
+                </div>
+              </div>
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+                <p className="font-headline text-[9px] font-bold tracking-[.15em] uppercase text-outline">[ACCESS_DENIED]</p>
+                <p className="font-headline text-sm font-bold uppercase text-on-surface">MEMBERS ONLY</p>
+                <p className="text-xs text-on-surface-variant">Upgrade to read all research & commentary</p>
+                <button type="button" className="font-headline text-[9px] font-bold tracking-[.1em] uppercase bg-primary-container text-[#004535] px-4 py-2 btn-glow mt-1">
+                  UNLOCK_RESEARCH
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── 7. PORTFOLIO ALLOCATION ── */}
+      <section>
+        <div className="flex justify-between items-center mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-1 h-4 bg-secondary" />
+            <h3 className="font-headline text-xs font-bold uppercase tracking-wider text-on-surface">
+              PORTFOLIO ALLOCATION
+            </h3>
+          </div>
+          <span className="font-headline text-[9px] text-outline tracking-widest">[SEC_PORT: C-01]</span>
+        </div>
+
+        {user.role === 'Free' ? (
+          /* Free wall */
+          <div className="relative">
+            <div className="pointer-events-none select-none opacity-25 blur-sm space-y-1">
+              {/* Ghost stat strip */}
+              <div className="grid grid-cols-4 gap-px">
+                {['TOTAL RETURN', 'THIS MONTH', 'PORT VALUE', 'BEST HOLD'].map((l) => (
+                  <div key={l} className="bg-surface-high p-4">
+                    <p className="font-headline text-[8px] uppercase tracking-widest text-outline mb-1">{l}</p>
+                    <div className="w-16 h-4 bg-surface-highest" />
+                  </div>
+                ))}
+              </div>
+              {/* Ghost table rows */}
+              <div className="bg-surface-container p-4 space-y-3">
+                {[42, 30, 20].map((w) => (
+                  <div key={w} className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-surface-high flex-shrink-0" />
+                    <div className="flex-1 space-y-1">
+                      <div className={`h-3 bg-surface-high`} style={{ width: `${w}%` }} />
+                      <div className="h-2 bg-surface-highest w-20" />
+                    </div>
+                    <div className="w-12 h-3 bg-surface-high" />
+                    <div className="w-12 h-3 bg-surface-high" />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+              <p className="font-headline text-[9px] font-bold tracking-[.15em] uppercase text-outline">[ACCESS_DENIED]</p>
+              <p className="font-headline text-sm font-bold uppercase text-on-surface">MEMBERS ONLY</p>
+              <p className="text-xs text-on-surface-variant text-center max-w-xs">
+                See our exact positions, weightings & entry prices
+              </p>
+              <button type="button" className="font-headline text-[9px] font-bold tracking-[.1em] uppercase bg-primary-container text-[#004535] px-5 py-2.5 btn-glow mt-1">
+                UNLOCK_PORTFOLIO
+              </button>
+            </div>
+          </div>
+        ) : (
+          /* Paid content */
+          <div className="space-y-2">
+            {/* Stats strip */}
+            <div className="grid grid-cols-4 gap-px">
+              {[
+                { label: 'TOTAL RETURN', value: '+142.8%', color: 'text-primary-container' },
+                { label: 'THIS MONTH',   value: '+12.4%',  color: 'text-secondary' },
+                { label: 'PORT VALUE',   value: '$142,850', color: 'text-on-surface' },
+                { label: 'BEST HOLD',    value: 'TSLA',    color: 'text-primary-container' },
+              ].map(({ label, value, color }) => (
+                <div key={label} className="bg-surface-high p-4">
+                  <p className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-outline mb-1">{label}</p>
+                  <p className={cn('font-headline text-sm font-bold', color)}>{value}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Donut chart + legend */}
+            <div className="bg-surface-container border border-outline/10 p-5 clip-corner corner-bracket relative">
+              <p className="font-headline text-[9px] font-bold tracking-[.1em] uppercase text-outline mb-4">[RECOMMENDED_ALLOCATION]</p>
+              <div className="flex items-center gap-6 flex-wrap">
+                <PieChart width={140} height={140}>
+                  <Pie
+                    data={MOCK_HOLDINGS}
+                    cx={65}
+                    cy={65}
+                    innerRadius={42}
+                    outerRadius={62}
+                    dataKey="allocation"
+                    strokeWidth={0}
+                  >
+                    {MOCK_HOLDINGS.map((_, i) => (
+                      <Cell
+                        key={i}
+                        fill={['#00fcca','#fc64ca','#e69dff','#5F8A8B','#a8abb3','#44484f'][i % 6]}
+                      />
+                    ))}
+                  </Pie>
+                </PieChart>
+                <div className="flex-1 space-y-2 min-w-[160px]">
+                  {MOCK_HOLDINGS.map((h, i) => (
+                    <div key={h.symbol} className="flex items-center gap-2">
+                      <div
+                        className="w-2 h-2 flex-shrink-0"
+                        style={{ background: ['#00fcca','#fc64ca','#e69dff','#5F8A8B','#a8abb3','#44484f'][i % 6] }}
+                      />
+                      <span className="font-headline text-[10px] font-bold text-on-surface w-10">{h.symbol}</span>
+                      <div className="flex-1 bg-surface-high h-1 overflow-hidden">
+                        <div className="h-full" style={{ width: `${h.allocation}%`, background: ['#00fcca','#fc64ca','#e69dff','#5F8A8B','#a8abb3','#44484f'][i % 6] }} />
+                      </div>
+                      <span className="font-headline text-[9px] text-outline w-8 text-right">{h.allocation}%</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Holdings table */}
+            <div className="bg-surface-container border border-outline/10 overflow-hidden">
+              <p className="font-headline text-[9px] font-bold tracking-[.1em] uppercase text-outline p-4 border-b border-outline/10">[LIVE_POSITIONS]</p>
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-outline/10">
+                    {['ASSET', 'ALLOC', 'ENTRY', 'RETURN'].map((h) => (
+                      <th key={h} className="font-headline text-[8px] font-bold tracking-[.1em] uppercase text-outline px-4 py-3">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {MOCK_HOLDINGS.map((h) => (
+                    <tr key={h.symbol} className="border-b border-outline/5 hover:bg-surface-low transition-colors">
+                      <td className="px-4 py-3">
+                        <p className="font-headline text-xs font-bold text-on-surface">{h.symbol}</p>
+                        <p className="font-headline text-[9px] text-outline">{h.sector}</p>
+                      </td>
+                      <td className="px-4 py-3 font-headline text-xs text-on-surface">{h.allocation}%</td>
+                      <td className="px-4 py-3 font-headline text-xs text-on-surface">${h.entryPrice}</td>
+                      <td className={cn('px-4 py-3 font-headline text-xs font-bold', h.return >= 0 ? 'text-primary-container' : 'text-red-500')}>
+                        {h.return >= 0 ? '+' : ''}{h.return}%
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
       </section>
 
     </div>
