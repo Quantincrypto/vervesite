@@ -371,8 +371,36 @@ export const DashboardView = ({ user, commentary }: { user: User; commentary: Co
             </div>
           ))}
 
-          {/* Locked: remaining commentary + reports */}
-          {(commentary.length > 1 || MOCK_REPORTS.length > 1) && (
+          {/* Remaining posts — paid/admin only */}
+          {user.role !== 'Free' && commentary.slice(1).map((post) => (
+            <div key={post.id} className="bg-surface-container border-l-2 border-l-primary/20 hover:border-l-primary-container p-4 relative corner-bracket transition-colors">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-8 h-8 bg-surface-high border border-primary/20 flex items-center justify-center font-headline font-bold text-xs text-primary-container flex-shrink-0">
+                  {post.author[0]}
+                </div>
+                <div>
+                  <p className="font-headline text-xs font-bold text-on-surface">{post.author}</p>
+                  <p className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-outline">Analyst</p>
+                </div>
+                <span className="ml-auto font-headline text-[9px] text-outline">{post.date}</span>
+              </div>
+              <h4 className="font-headline text-sm font-bold uppercase tracking-tight text-on-surface mb-2">{post.title}</h4>
+              <p className="text-xs text-on-surface-variant leading-relaxed">{post.content}</p>
+            </div>
+          ))}
+          {user.role !== 'Free' && MOCK_REPORTS.slice(1).map((report) => (
+            <div key={report.id} className="bg-surface-container border-l-2 border-l-primary/20 hover:border-l-primary-container p-4 relative corner-bracket transition-colors">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-headline text-[9px] font-bold uppercase tracking-widest text-tertiary bg-tertiary/10 border border-tertiary/15 px-2 py-0.5">{report.sector}</span>
+                <span className="font-headline text-[9px] text-outline">{report.date}</span>
+              </div>
+              <h4 className="font-headline text-sm font-bold uppercase tracking-tight text-on-surface mb-2">{report.company}</h4>
+              <p className="text-xs text-on-surface-variant leading-relaxed">{report.description}</p>
+            </div>
+          ))}
+
+          {/* Locked: remaining commentary + reports — free users only */}
+          {user.role === 'Free' && (commentary.length > 1 || MOCK_REPORTS.length > 1) && (
             <div className="relative">
               <div className="bg-surface-container border-l-2 border-l-primary/10 p-4 relative corner-bracket opacity-30 blur-sm pointer-events-none select-none">
                 <div className="flex items-center gap-3 mb-3">
