@@ -8,7 +8,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   MessageSquare,
   LayoutDashboard,
-  Briefcase,
   FileText,
   GraduationCap,
   Radio,
@@ -61,7 +60,6 @@ import { cn } from './lib/cn';
 import { SidebarUpgradeWidget } from './components/SidebarUpgradeWidget';
 import { LoginView } from './views/LoginView';
 import { DashboardView } from './views/DashboardView';
-import { PortfolioView } from './views/PortfolioView';
 import { ReportsView } from './views/ReportsView';
 import { EducationView } from './views/EducationView';
 import { ChatView } from './views/ChatView';
@@ -146,7 +144,6 @@ export default function App() {
 
   const navItems = [
     { id: 'Dashboard', icon: LayoutDashboard },
-    { id: 'Portfolio', icon: Briefcase },
     { id: 'Reports', icon: FileText },
     { id: 'Algorithms', icon: Cpu },
     { id: 'Education', icon: GraduationCap },
@@ -160,8 +157,7 @@ export default function App() {
 
   const renderView = () => {
     switch (currentView) {
-      case 'Dashboard': return <DashboardView user={user} commentary={commentary} profile={profile} />;
-      case 'Portfolio': return <PortfolioView user={user} />;
+      case 'Dashboard': return <DashboardView user={user} commentary={commentary} />;
       case 'Reports': return <ReportsView user={user} reports={reports} />;
       case 'Algorithms': return <AlgorithmsView user={user} algorithms={algorithms} />;
       case 'Education': return <EducationView user={user} posts={education} />;
@@ -175,12 +171,12 @@ export default function App() {
           setNextCall={(updated: LiveCall) => setCalls(calls.map(c => c.id === updated.id ? updated : c))}
         />
       );
-      default: return <DashboardView user={user} commentary={commentary} profile={profile} />;
+      default: return <DashboardView user={user} commentary={commentary} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-page-bg flex flex-col md:flex-row">
+    <div className="min-h-screen bg-surface flex flex-col md:flex-row">
       {user && user.role !== 'Admin' && !onboarded && (
         <OnboardingModal onComplete={handleOnboardingComplete} />
       )}
@@ -189,7 +185,7 @@ export default function App() {
       {!isMobile && (
         <motion.aside
           animate={{ width: sidebarCollapsed ? 72 : 240 }}
-          className="fixed left-0 top-0 h-full bg-sidebar-bg border-r border-border-divider/30 z-50 flex flex-col"
+          className="fixed left-0 top-0 h-full bg-surface-low border-r border-border-divider/30 z-50 flex flex-col"
         >
           <div className="p-6 flex items-center gap-3">
             <Logo className="w-8 h-8 shrink-0" />
@@ -212,14 +208,13 @@ export default function App() {
                   key={item.id}
                   onClick={() => setCurrentView(item.id)}
                   className={cn(
-                    "w-full flex items-center gap-3 p-3 rounded-xl transition-all group relative",
-                    isActive ? "bg-card-bg text-primary-cyan" : "text-text-muted hover:bg-card-bg/50 hover:text-text-emphasis"
+                    "w-full flex items-center gap-3 p-3 transition-all group relative font-headline text-xs tracking-widest uppercase",
+                    isActive
+                      ? "bg-surface-container text-primary-container border-l-2 border-primary-container"
+                      : "text-on-surface-variant hover:bg-surface-container/50 hover:text-on-surface border-l-2 border-transparent"
                   )}
                 >
-                  {isActive && (
-                    <motion.div layoutId="navActive" className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-primary-cyan rounded-r-full" />
-                  )}
-                  <item.icon className={cn("w-5 h-5 shrink-0 transition-colors", isActive ? "text-primary-cyan" : "group-hover:text-primary-cyan")} />
+                  <item.icon className={cn("w-5 h-5 shrink-0 transition-colors", isActive ? "text-primary-container" : "group-hover:text-on-surface")} />
                   {!sidebarCollapsed && (
                     <motion.span
                       initial={{ opacity: 0 }}
@@ -271,12 +266,12 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className={cn(
-        "flex-1 flex flex-col min-h-screen transition-all duration-300",
+        "flex-1 flex flex-col min-h-screen transition-all duration-300 bg-surface",
         !isMobile && (sidebarCollapsed ? "ml-[72px]" : "ml-[240px]"),
         isMobile && "pb-20"
       )}>
         {/* Header */}
-        <header className="h-20 border-b border-border-divider/30 px-8 flex items-center justify-between sticky top-0 bg-page-bg/80 backdrop-blur-md z-40">
+        <header className="h-20 border-b border-border-divider/30 px-8 flex items-center justify-between sticky top-0 bg-surface/80 backdrop-blur-md z-40">
           <div className="flex items-center gap-4">
             {isMobile && <Logo className="w-8 h-8" />}
             <h1 className="text-xl font-bold text-text-emphasis">{currentView}</h1>
@@ -340,14 +335,16 @@ export default function App() {
 
       {/* Mobile Bottom Navigation */}
       {isMobile && (
-        <nav className="fixed bottom-0 left-0 right-0 h-20 bg-sidebar-bg border-t border-border-divider/30 flex items-center justify-around px-4 z-50">
+        <nav className="fixed bottom-0 left-0 right-0 h-20 bg-surface-low border-t border-outline/20 flex items-center justify-around px-4 z-50 shadow-[0_-4px_20px_rgba(0,255,204,.08)]">
           {[navItems[0], navItems[1], navItems[4], navItems[2], navItems[5]].map((item) => (
             <button
               key={item.id}
               onClick={() => setCurrentView(item.id)}
               className={cn(
-                "flex flex-col items-center gap-1 transition-all",
-                currentView === item.id ? "text-primary-cyan" : "text-text-muted"
+                "flex flex-col items-center gap-1 transition-all font-headline text-[9px] tracking-widest uppercase",
+                currentView === item.id
+                  ? "text-primary-container border-t-2 border-primary-container pt-0"
+                  : "text-outline hover:text-secondary"
               )}
             >
               <item.icon className="w-6 h-6" />
