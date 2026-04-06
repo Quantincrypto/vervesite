@@ -15,19 +15,98 @@ The two core pages have distinct identities:
 
 ---
 
-## Colour System
+## Design System — "Neo-Terminal"
 
-| Role | Colour | Hex | Usage |
-|------|--------|-----|-------|
-| Primary accent | Bright Teal | `#01F9C6` | Inception return stat, CTA buttons, chart endpoint dot only |
-| Secondary accent | Light Blue | `#60a5fa` | Section bars, tags, countdown, links, chart line |
-| Tertiary | Pale Blue | `#93c5fd` | Avatar initials, muted value stats |
-| Gains | Green | `#22c55e` | Monthly gains, positive returns |
-| Losses | Red | `#ef4444` | Negative returns |
-| Body text | White/Slate | `#e2e8f0` / `#7a8ab0` | Content / muted labels |
-| Card background | Navy | `#111827` / `#0d1425` | Widgets, page bg |
+Based on the stitch.zip reference design. Sharp, technical, high-contrast. No rounded corners, no soft shadows. Neon accents on a void-black canvas.
 
-Teal appears in **at most 3 places per page** — it is a signature, not a brand flood.
+### Fonts
+
+| Role | Font | Usage |
+|------|------|-------|
+| Headlines, labels, badges | Space Grotesk | Section titles, KPIs, tags, nav items, buttons |
+| Body | Inter | Commentary excerpts, descriptions, muted text |
+
+Add to `index.html`:
+```html
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+```
+
+### Colour Tokens
+
+Update `tailwind.config.js` (or equivalent) with:
+
+| Token | Hex | Usage |
+|-------|-----|-------|
+| `primary` | `#a8ffe1` | Primary text glow, icon tints |
+| `primary-container` | `#00fcca` | The one big number (inception return), CTA buttons, chart line endpoint |
+| `secondary` | `#fc64ca` | Monthly gain stat, countdown numbers, secondary card left-border, alert badges |
+| `tertiary` | `#e69dff` | Tertiary card accents (third brief card) |
+| `surface` | `#0a0e14` | Page background |
+| `surface-low` | `#0f141a` | Chart cards, wins strip |
+| `surface-container` | `#151a21` | Brief cards, commentary cards |
+| `surface-high` | `#1b2028` | Stat strip cells, countdown units |
+| `surface-highest` | `#20262f` | Deepest nested elements |
+| `outline` | `#44484f` | Muted labels, section codes, ghost borders |
+| `on-surface` | `#f1f3fc` | Primary body text |
+| `on-surface-variant` | `#a8abb3` | Secondary body text |
+
+### Shape & Geometry
+
+- **Border radius: 0px everywhere.** No `rounded-*` classes.
+- **Clipped corner:** Cards use `clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%)` on the top-right corner.
+- **Corner bracket detail:** Cards get a 2px top + right border in `outline/30` at the top-right corner using an `::after` pseudo-element.
+- **Left-border accent:** Commentary/brief cards use `border-l-1` coloured with `primary/20` (or `secondary/20`), brightening to full colour on hover.
+
+### Background
+
+Tech grid pattern on the page body:
+```css
+background-image:
+  linear-gradient(rgba(68,72,79,.08) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(68,72,79,.08) 1px, transparent 1px);
+background-size: 24px 24px;
+```
+
+Dot grid pattern inside chart cards (inner overlay):
+```css
+background-image: radial-gradient(circle at 2px 2px, rgba(68,72,79,.15) 1px, transparent 0);
+background-size: 16px 16px;
+```
+
+### Elevation
+
+No drop shadows. Use **neon ambient glow** instead:
+- Active primary text: `text-shadow: 0 0 20px rgba(0,252,202,.4)`
+- CTA button: `box-shadow: inset 0 0 8px rgba(0,255,204,.3)`
+- Chart SVG: `filter: drop-shadow(0 0 8px rgba(0,252,202,.25))`
+- Bottom nav: `box-shadow: 0 -4px 20px rgba(0,255,204,.08)`
+
+### Labels & Badges
+
+Every section gets a `[FUNCTIONAL_LABEL]` code in the top-right (Space Grotesk, 9px, `outline` colour):
+- Portfolio Performance → `[SEC_PORT: A-01]`
+- Recent Wins → `[VERIFIED]`
+- Market Brief → `[ANALYST_FEED]`
+- Commentary → `[SEC_BRIEF: B-02]`
+- etc.
+
+Status tags on brief/commentary cards use bracket notation: `[LONG]`, `[BULLISH]`, `[REDUCE]`, `[ACCESS_DENIED]`.
+
+**No kanji or Japanese characters anywhere.** English only.
+
+### Navigation
+
+Bottom nav bar (fixed, full-width) replaces or complements the sidebar:
+- Background: `surface/90` with `backdrop-blur-xl`
+- Active item: top `2px` border in `primary-container`, background `primary-container/8`, inner glow
+- Inactive items: `outline` colour, hover to `secondary`
+- Labels: Space Grotesk, 9px, uppercase, letter-spacing wide
+
+### Buttons
+
+- **Primary CTA:** Background `primary-container` (`#00fcca`), text `#004535` (dark green), 0px radius, inner glow
+- **Ghost/secondary:** `outline` border, no fill, hover fills `primary/10`
+- No hover bracket `[ ]` animation needed (keep it simple)
 
 ---
 
@@ -39,124 +118,125 @@ A logged-in landing page that functions as a fund pitch. The single question it 
 ### Sections (top to bottom)
 
 #### 1. Hero
-- Fund name + tagline: *"We find the trades. You capture the gains."*
-- Four stat blocks: **+142.8% since inception** (teal), **+12.4% this month** (green), **14,292 members** (pale blue), **3+ years track record** (pale blue)
-- Primary CTA: `"See Our Full Portfolio"` — benefit-led, not generic
-- Secondary link: `"Already a member? Sign in →"`
-- Social proof badge: `"🔒 14,292 members trust our picks"`
+- System tag: `[SYSTEM_OPERATIONAL]` in `primary`, Space Grotesk 9px
+- Fund name: `VERVE CAPITAL` — Space Grotesk, bold, uppercase, large
+- Large left-border block: `+142.8%` in `primary-container` with neon glow
+- Label: `RETURN SINCE INCEPTION` — Space Grotesk, 9px uppercase, `outline`
+- Badge top-right: `[CORE_ALPHA]` in `secondary`
+- Background ghost text: `VERVE` in huge `primary/6` opacity behind the hero
 
-#### 2. Verified Strip
-- Single line: *"Track record verified since Jan 2023 · Performance calculated on real positions · Updated weekly"*
-- Blue dot + pale blue text — subtle but credibility-building
+#### 2. Performance Chart
+- Section title: `PORTFOLIO PERFORMANCE` + section code `[SEC_PORT: A-01]`
+- Chart card: `surface-low` bg, dot-grid overlay, clipped corner
+- SVG area chart, `primary-container` stroke, gradient fill, pulsing endpoint dot
+- Live ticker overlay top-right: `LIVE_TICKER` label + portfolio value
+- Stat strip below chart (3 cells, `surface-high`): Total Return (`primary`), This Month (`secondary`), Members (white)
 
-#### 3. Recent Wins Ticker
-- Inline strip: `TSLA +112.8% · NVDA +82.4% · AAPL +24.5% · MSFT +35.2% · AMZN +12.6%`
-- Returns in green. Scannable proof at a glance.
+#### 3. Recent Wins Strip
+- Section title: `RECENT WINS` + `[VERIFIED]`
+- Strip card: `surface-low`, tag `[CLOSED_POS]`, symbols + returns in `primary`
 
-#### 4. Performance Chart
-- Area/line chart using `CHART_DATA`, Y-axis formatted as `%` growth (0% → +60%)
-- KPIs above chart: Total Return (teal), This Month (green), Portfolio Value (pale blue)
-- Light blue chart line with a single teal dot at the latest value
-- No time range toggles (this is a showcase, not a tracker — MAX view only)
+#### 4. Live Call Countdown
+- Left border: `secondary/30`
+- Red `[● LIVE_SOON]` badge, call title, countdown in `secondary`, CTA button
 
-#### 5. Live Call Countdown
-- Card with red "● Live Soon" badge, call title, date
-- Countdown: Days / Hours / Minutes (light blue numbers)
-- CTA: `"Reserve Your Spot"` (teal button)
-- Border: subtle light blue glow
+#### 5. Market Brief
+- Section accent bar: `secondary` colour (pink — distinguishes from chart section)
+- Section title: `MARKET BRIEF` + `[ANALYST_FEED]`
+- 3 stacked cards with left-border: cyan / pink / muted
+- Each card: headline (uppercase), `[STATUS]` badge, body text, `Source · timestamp` footer
+- Corner bracket detail on each card
 
-#### 6. AI Market Brief
-- 3-card grid: headline + detail + analyst stance (e.g. `"→ We're positioned long"`)
-- Framed as *"Our analysts' take"* — not raw market data
-
-#### 7. Analyst Commentary
-- Post 1 — fully visible. Includes analyst avatar (initial), name, role badge, date, category tag, title, excerpt.
-- Post 2+ — blurred with lock overlay: `"🔒 Members only / Upgrade to read the full analysis"` + teal `"Unlock All Commentary"` button
-- Hover: light blue border glow on post cards
+#### 6. Analyst Commentary
+- Section title: `ANALYST COMMENTARY` + `[SEC_BRIEF: B-02]`
+- Post 1: visible. Avatar (initial in box), name, role, date, category tag, uppercase title, excerpt.
+- Post 2+: blurred `opacity-35` + lock overlay: `[ACCESS_DENIED]` label, `MEMBERS ONLY` title, `Unlock_Commentary` button
 
 ### Free vs Paid
 | Element | Free | Paid |
 |---------|------|------|
-| Hero, Verified strip, Wins ticker | Visible | Visible |
-| Performance chart | Visible | Visible |
-| Live call countdown | Visible | Visible + join link active |
-| AI Market Brief | Visible | Visible |
+| Hero, chart, wins | Visible | Visible |
+| Live call | Visible (CTA inactive) | Visible + active link |
+| Market Brief | Visible | Visible |
 | Commentary post 1 | Visible | Visible |
-| Commentary post 2+ | Blurred + upgrade overlay | Visible |
+| Commentary post 2+ | Blurred + `[ACCESS_DENIED]` overlay | Visible |
 
 ---
 
 ## Portfolio
 
 ### Purpose
-Show the fund's recommended allocation and track record. Prove results are real. Lock the specific picks behind the paywall so free users are incentivised to upgrade.
+Show the fund's recommended allocation and track record. Lock the specific picks behind the paywall.
 
 ### Sections (top to bottom)
 
 #### 1. Stats Row
-Four KPI cards: **Total Return** (teal), **This Month** (green), **Portfolio Value** (slate), **Best Holding** (locked for free — shows `🔒 ???`, visible for paid)
+- 4 stat cells in `surface-high` strip (no gap, 1px between)
+- Total Return (`primary-container` + glow), This Month (`secondary`), Portfolio Value (white), Best Holding (locked for free → `[LOCKED]`, paid → symbol in `primary`)
 
 #### 2. Recommended Allocation (Donut Chart)
-- Recharts `PieChart` with `innerRadius` for donut effect (consistent with existing chart library)
-- Legend with colour-coded bars per holding: symbol, allocation bar, percentage
-- **Free users:** entire section blurred with upgrade overlay: *"Unlock our allocation"*
-- **Paid users:** full donut + legend visible
-- Colours follow teal → light blue → steel teal → navy progression (not random)
+- Section title: `RECOMMENDED ALLOCATION` + `[SEC_ALLOC: C-01]`
+- Recharts `PieChart` with `innerRadius`, 0px corner card, clipped corner, dot-grid overlay
+- Legend: colour-coded rows, symbol + allocation bar + percentage
+- Colours: `primary-container` → `secondary` → `tertiary` → `outline` progression
+- **Free users:** entire section blurred + `[ACCESS_DENIED]` overlay + `Unlock_Allocation` button
+- **Paid users:** full chart
 
-#### 3. Performance Since Inception
-- Line chart with time range toggles: `1W · 1M · 3M · YTD · MAX`
-- Active toggle styled with teal background
-- **Visible to all users** — this is the social proof that hooks free users
+#### 3. Performance Curve
+- Section title: `PERFORMANCE SINCE INCEPTION` + `[SEC_PERF: C-02]`
+- Same chart style as Dashboard — `primary-container` stroke, glow, endpoint dot
+- Time toggles: `[MAX]` `[YTD]` `[3M]` `[1M]` `[1W]` — active in `primary-container` bg, inactive in `outline`
+- Visible to all users
 
 #### 4. Live Positions Table
-- Columns: Asset (symbol + name), Allocation %, Return %
-- **Free users:** rows replaced with skeleton pulse animation + single upgrade overlay at bottom of table: *"See our full portfolio — entry prices, weightings & rationale"*
-- **Paid users:** full table including entry price column
-- Requires adding `entryPrice: number` to the `Holding` type and `MOCK_HOLDINGS` data
+- Section title: `LIVE POSITIONS` + `[SEC_POS: C-03]`
+- Columns: Asset, Allocation %, Return % (paid adds Entry Price)
+- `surface-container` rows, left-border on each row fades in on hover
+- **Free:** rows replaced with skeleton pulse + single `[ACCESS_DENIED]` overlay + `See_Positions` button
+- **Paid:** full table with entry price column
+- Requires `entryPrice: number` added to `Holding` type and `MOCK_HOLDINGS`
 
 ### Free vs Paid
 | Element | Free | Paid |
 |---------|------|------|
 | Stats row (return, month) | Visible | Visible |
-| Best Holding stat | `🔒 ???` | TSLA (real value) |
-| Donut allocation chart | Blurred + overlay | Visible |
+| Best Holding | `[LOCKED]` | Real symbol |
+| Donut chart | Blurred + overlay | Visible |
 | Performance curve | Visible | Visible |
-| Holdings table | Skeleton + overlay | Full table |
+| Holdings table | Skeleton + overlay | Full + entry price |
 
 ---
 
 ## Data & Chart Fix
 
-The existing `CHART_DATA` uses indexed values (100–160). Both charts currently display these as raw numbers or incorrectly as `$` values.
+The existing `CHART_DATA` uses indexed values (100–160). Both charts display raw numbers incorrectly.
 
-**Fix:** Y-axis formatter should render as percentage growth: `(value - 100) + '%'` so `100 → 0%`, `160 → +60%`.
+**Fix:** Y-axis formatter → `(value - 100) + '%'` so `100 → 0%`, `160 → +60%`. No `$` prefix on either chart.
 
-The Dashboard chart shows the **fund's track record** — no dollar amounts.
-The Portfolio chart uses the same `CHART_DATA`. Time-range toggles slice the array: `MAX` = all 12 points, `YTD` = last 12, `3M` = last 3, `1M` = last 1, `1W` = last 1. With mock data all short ranges will show minimal points — this is acceptable for now and will improve when real data is connected.
+Portfolio time-range toggles slice `CHART_DATA`: `MAX` = all 12, `YTD` = last 12, `3M` = last 3, `1M` = last 1, `1W` = last 1. Short ranges showing few points is acceptable with mock data.
 
 ---
 
 ## Conversion Flow
 
-Every locked element uses the same CTA pattern:
-1. **Lock icon** — visual signal
-2. **Benefit statement** — what they get, not "Upgrade"
-3. **Teal button** — consistent action colour across all upgrade prompts
+Every locked element follows the same pattern:
+1. `[ACCESS_DENIED]` label — system-language signal
+2. Benefit statement in plain English — what they unlock
+3. `primary-container` CTA button with inner glow
 
-Upgrade button copy by location:
-- Commentary: `"Unlock All Commentary"`
-- Portfolio chart: `"See Our Full Portfolio"`
-- Holdings table: `"See Positions & Entry Prices"`
+CTA copy per location:
+- Commentary: `Unlock_Commentary`
+- Portfolio allocation: `Unlock_Allocation`
+- Holdings table: `See_Positions`
 
 ---
 
 ## Out of Scope
 
-The following were considered and explicitly excluded:
-- Live market indices bar (S&P, NASDAQ, DOW, VIX)
+Explicitly excluded — these belong on a data platform, not a fund showcase:
+- Live market indices bar
 - Sector heat map
 - Top movers widget
 - Fear & Greed gauge
 - Market breadth indicators
-
-These belong on a data platform. Verve is a fund showcase.
+- Any kanji / Japanese characters
