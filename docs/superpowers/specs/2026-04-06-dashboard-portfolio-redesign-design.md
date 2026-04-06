@@ -173,12 +173,17 @@ Each: uppercase headline, status badge, body text, `Source · timestamp` footer.
 
 ---
 
-### 6. Analyst Commentary [FREE post 1, PAID rest]
+### 6. Research & Commentary [FREE post 1, PAID rest]
 
-Section title: `ANALYST COMMENTARY` + `[SEC_BRIEF: B-02]`
+Section title: `RESEARCH & COMMENTARY` + `[SEC_BRIEF: B-02]`
 
-- Post 1: fully visible — avatar box (initial), analyst name, role, date, category tag, uppercase title, excerpt
-- Post 2+: blurred (`opacity-35`) + `[ACCESS_DENIED]` overlay → `Unlock_Commentary` button
+Commentary posts and long-form research reports are unified into one feed — both are analyst-written content, the distinction is internal only.
+
+- Post 1 (commentary): fully visible — avatar box (initial), analyst name, role, date, category tag, uppercase title, excerpt
+- Report card (after commentary): shows company name, sector tag, date, description excerpt — same lock treatment as commentary post 2+
+- Post 2+ / remaining reports: blurred (`opacity-35`) + `[ACCESS_DENIED]` overlay → `Unlock_Research` button
+
+Each card: left-border accent (`primary/20`), corner bracket detail, uppercase title, body excerpt.
 
 ---
 
@@ -219,8 +224,8 @@ Total Return (`primary-container`), This Month (`secondary`), Portfolio Value (w
 | Recent Wins | Visible | Visible |
 | Live Call | Visible (CTA inactive) | Active link |
 | Market Brief | Visible | Visible |
-| Commentary post 1 | Visible | Visible |
-| Commentary post 2+ | Blurred + overlay | Visible |
+| Research & Commentary post 1 | Visible | Visible |
+| Research & Commentary post 2+ | Blurred + overlay | Visible |
 | Full Portfolio section | Blurred ghost + overlay | Full |
 
 ---
