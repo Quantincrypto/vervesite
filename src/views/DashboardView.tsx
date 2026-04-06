@@ -191,6 +191,135 @@ export const DashboardView = ({ user, commentary }: { user: User; commentary: Co
         </div>
       </section>
 
+      {/* ── 3. RECENT WINS ── */}
+      <section>
+        <div className="flex justify-between items-center mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-1 h-4 bg-primary-container" />
+            <h3 className="font-headline text-xs font-bold uppercase tracking-wider text-on-surface">
+              RECENT WINS
+            </h3>
+          </div>
+          <span className="font-headline text-[9px] text-outline tracking-widest">[VERIFIED]</span>
+        </div>
+        <div className="bg-surface-low border border-outline/10 p-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="font-headline text-[8px] font-bold tracking-[.15em] uppercase text-outline">[CLOSED_POS]</span>
+          {[
+            { sym: 'TSLA', ret: '+112.8%' },
+            { sym: 'NVDA', ret: '+82.4%'  },
+            { sym: 'AAPL', ret: '+24.5%'  },
+            { sym: 'MSFT', ret: '+35.2%'  },
+            { sym: 'AMZN', ret: '+12.6%'  },
+          ].map(({ sym, ret }, i, arr) => (
+            <React.Fragment key={sym}>
+              <span className="font-headline text-xs font-bold">
+                <span className="text-on-surface">{sym}</span>
+                <span className="text-primary-container ml-1">{ret}</span>
+              </span>
+              {i < arr.length - 1 && <span className="text-outline/40">·</span>}
+            </React.Fragment>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 4. LIVE CALL COUNTDOWN ── */}
+      {(() => {
+        const nextCall = MOCK_CALLS.find((c) => !c.isPast);
+        if (!nextCall) return null;
+        const diff = new Date(nextCall.date).getTime() - Date.now();
+        const days = Math.max(0, Math.floor(diff / 86400000));
+        const hrs  = Math.max(0, Math.floor((diff % 86400000) / 3600000));
+        const mins = Math.max(0, Math.floor((diff % 3600000) / 60000));
+        return (
+          <div className="bg-surface-low border border-outline/10 border-l-2 border-l-secondary/30 p-4 relative corner-bracket flex flex-wrap items-center gap-4">
+            <span className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-red-500 bg-red-500/10 border border-red-500/20 px-2 py-0.5 flex-shrink-0">
+              ● LIVE_SOON
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className="font-headline text-xs font-bold uppercase tracking-wide text-on-surface truncate">{nextCall.title}</p>
+              <p className="text-[10px] text-on-surface-variant mt-0.5">Members only · 14,292 joining</p>
+            </div>
+            <div className="flex gap-1 flex-shrink-0">
+              {[{ n: days, l: 'DAYS' }, { n: hrs, l: 'HRS' }, { n: mins, l: 'MIN' }].map(({ n, l }) => (
+                <div key={l} className="bg-surface-high px-3 py-1.5 text-center min-w-[40px]">
+                  <p className="font-headline text-sm font-bold text-secondary leading-none">
+                    {String(n).padStart(2, '0')}
+                  </p>
+                  <p className="font-headline text-[7px] font-bold tracking-widest uppercase text-outline mt-0.5">{l}</p>
+                </div>
+              ))}
+            </div>
+            <button type="button" className="font-headline text-[9px] font-bold tracking-[.1em] uppercase bg-primary-container text-[#004535] px-4 py-2 btn-glow flex-shrink-0">
+              RESERVE_SPOT
+            </button>
+          </div>
+        );
+      })()}
+
+      {/* ── 5. MARKET BRIEF ── */}
+      <section>
+        <div className="flex justify-between items-center mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-1 h-4 bg-secondary" />
+            <h3 className="font-headline text-xs font-bold uppercase tracking-wider text-on-surface">
+              MARKET BRIEF
+            </h3>
+          </div>
+          <span className="font-headline text-[9px] text-outline tracking-widest">[ANALYST_FEED]</span>
+        </div>
+        <div className="space-y-2">
+          {[
+            {
+              headline: 'SEMICONDUCTOR RALLY',
+              badge: '[LONG]',
+              badgeColor: 'text-primary-container bg-primary-container/10 border-primary-container/20',
+              borderColor: 'border-l-primary/20 hover:border-l-primary-container',
+              body: 'NVDA leads on Blackwell demand. Supply chain checks confirm sustained momentum into Q4.',
+              source: 'V-Net Terminal',
+              time: '08:42 UTC',
+            },
+            {
+              headline: 'FED PIVOT INCOMING',
+              badge: '[BULLISH]',
+              badgeColor: 'text-secondary bg-secondary/10 border-secondary/20',
+              borderColor: 'border-l-secondary/20 hover:border-l-secondary',
+              body: '2 cuts expected this year. Tech multiples re-rate as rates compress — growth plays favoured.',
+              source: 'Macro Analysis',
+              time: '07:15 UTC',
+            },
+            {
+              headline: 'ENERGY HEADWINDS',
+              badge: '[REDUCE]',
+              badgeColor: 'text-outline bg-outline/10 border-outline/20',
+              borderColor: 'border-l-outline/20 hover:border-l-outline',
+              body: 'OPEC+ uncertainty + DXY strength. Rotated out of XLE last week. Timing proved correct.',
+              source: 'Sector Intel',
+              time: '04:30 UTC',
+            },
+          ].map(({ headline, badge, badgeColor, borderColor, body, source, time }) => (
+            <div
+              key={headline}
+              className={cn(
+                'bg-surface-container border-l-2 p-4 relative corner-bracket transition-colors',
+                borderColor
+              )}
+            >
+              <div className="flex justify-between items-start mb-2">
+                <h4 className="font-headline text-xs font-bold tracking-tight text-on-surface uppercase">{headline}</h4>
+                <span className={cn('font-headline text-[9px] font-bold tracking-[.08em] uppercase border px-2 py-0.5 ml-3 flex-shrink-0', badgeColor)}>
+                  {badge}
+                </span>
+              </div>
+              <p className="text-xs text-on-surface-variant leading-relaxed">{body}</p>
+              <div className="mt-3 flex justify-between font-headline text-[8px] uppercase tracking-widest text-outline/60">
+                <span>{source}</span>
+                <span>{time}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
     </div>
   );
 };
