@@ -53,6 +53,7 @@ export interface Holding {
   allocation: number;
   value: number;
   return: number;
+  entryPrice: number;
 }
 
 export interface ForumChannel {

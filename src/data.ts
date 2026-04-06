@@ -119,12 +119,12 @@ export const MOCK_MEMBERS: Member[] = [
 ];
 
 export const MOCK_HOLDINGS: Holding[] = [
-  { symbol: 'AAPL', name: 'Apple Inc.', sector: 'Technology', allocation: 42, value: 59997, return: 24.5 },
-  { symbol: 'TSLA', name: 'Tesla, Inc.', sector: 'Automotive', allocation: 18, value: 25713, return: 112.8 },
-  { symbol: 'NVDA', name: 'NVIDIA Corp.', sector: 'Semiconductors', allocation: 15, value: 21427, return: 82.4 },
-  { symbol: 'MSFT', name: 'Microsoft Corp.', sector: 'Technology', allocation: 10, value: 14285, return: 35.2 },
-  { symbol: 'AMZN', name: 'Amazon.com Inc.', sector: 'Consumer Discretionary', allocation: 8, value: 11428, return: 12.6 },
-  { symbol: 'GOOGL', name: 'Alphabet Inc.', sector: 'Communication Services', allocation: 7, value: 10000, return: -5.4 }
+  { symbol: 'AAPL', name: 'Apple Inc.',       sector: 'Technology',             allocation: 42, value: 59997, return: 24.5,  entryPrice: 150 },
+  { symbol: 'TSLA', name: 'Tesla, Inc.',       sector: 'Automotive',             allocation: 18, value: 25713, return: 112.8, entryPrice: 90  },
+  { symbol: 'NVDA', name: 'NVIDIA Corp.',      sector: 'Semiconductors',         allocation: 15, value: 21427, return: 82.4,  entryPrice: 469 },
+  { symbol: 'MSFT', name: 'Microsoft Corp.',   sector: 'Technology',             allocation: 10, value: 14285, return: 35.2,  entryPrice: 311 },
+  { symbol: 'AMZN', name: 'Amazon.com Inc.',   sector: 'Consumer Discretionary', allocation: 8,  value: 11428, return: 12.6,  entryPrice: 171 },
+  { symbol: 'GOOGL', name: 'Alphabet Inc.',    sector: 'Communication Services', allocation: 7,  value: 10000, return: -5.4,  entryPrice: 156 },
 ];
 
 export const CHART_DATA = [
@@ -140,6 +140,22 @@ export const CHART_DATA = [
   { name: 'Oct', value: 150 },
   { name: 'Nov', value: 145 },
   { name: 'Dec', value: 160 },
+];
+
+// S&P 500 approximate indexed values over the same period (baseline 100)
+export const SP500_DATA = [
+  { name: 'Jan', value: 100 },
+  { name: 'Feb', value: 102 },
+  { name: 'Mar', value: 99  },
+  { name: 'Apr', value: 104 },
+  { name: 'May', value: 107 },
+  { name: 'Jun', value: 109 },
+  { name: 'Jul', value: 108 },
+  { name: 'Aug', value: 113 },
+  { name: 'Sep', value: 111 },
+  { name: 'Oct', value: 116 },
+  { name: 'Nov', value: 119 },
+  { name: 'Dec', value: 122 },
 ];
 
 export const MOCK_ALGORITHMS: Algorithm[] = [
