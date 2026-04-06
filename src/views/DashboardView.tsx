@@ -17,7 +17,7 @@ import { Skeleton } from '../components/Skeleton';
 
 type TimeRange = '1M' | '3M' | 'YTD' | 'MAX';
 
-const SLICE: Record<TimeRange, number> = { '1M': 1, '3M': 3, 'YTD': 12, 'MAX': 12 };
+const SLICE: Record<TimeRange, number> = { '1M': 2, '3M': 3, 'YTD': 12, 'MAX': 12 };
 
 function buildChartData(range: TimeRange) {
   const count = SLICE[range];
@@ -74,7 +74,7 @@ export const DashboardView = ({ user, commentary }: { user: User; commentary: Co
           </div>
 
           <div className="mt-6 flex flex-wrap gap-4">
-            <button className="font-headline text-[10px] font-bold tracking-[.1em] uppercase bg-primary-container text-[#004535] px-5 py-2.5 btn-glow">
+            <button type="button" className="font-headline text-[10px] font-bold tracking-[.1em] uppercase bg-primary-container text-[#004535] px-5 py-2.5 btn-glow">
               SEE_FULL_PORTFOLIO
             </button>
             <p className="font-headline text-[9px] text-outline self-center tracking-widest">
@@ -160,15 +160,15 @@ export const DashboardView = ({ user, commentary }: { user: User; commentary: Co
         <div className="grid grid-cols-3 gap-px mt-px">
           <div className="bg-surface-high p-4">
             <p className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-outline mb-1">OUR RETURN</p>
-            <p className="font-headline text-sm font-bold text-primary-container">+{verveTotal}%</p>
+            <p className="font-headline text-sm font-bold text-primary-container">{verveTotal >= 0 ? '+' : ''}{verveTotal}%</p>
           </div>
           <div className="bg-surface-high p-4">
             <p className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-outline mb-1">S&P 500</p>
-            <p className="font-headline text-sm font-bold text-on-surface-variant">+{spxTotal}%</p>
+            <p className="font-headline text-sm font-bold text-on-surface-variant">{spxTotal >= 0 ? '+' : ''}{spxTotal}%</p>
           </div>
           <div className="bg-surface-high p-4">
             <p className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-outline mb-1">OUTPERFORMANCE</p>
-            <p className="font-headline text-sm font-bold text-secondary">+{outperf}%</p>
+            <p className="font-headline text-sm font-bold text-secondary">{outperf >= 0 ? '+' : ''}{outperf}%</p>
           </div>
         </div>
 
