@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ResponsiveContainer,
   LineChart,
@@ -34,6 +34,11 @@ function buildChartData(range: TimeRange) {
 
 export const DashboardView = ({ user, commentary }: { user: User; commentary: CommentaryPost[] }) => {
   const [timeRange, setTimeRange] = useState<TimeRange>('MAX');
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setTick((t) => t + 1), 60000);
+    return () => clearInterval(id);
+  }, []);
   const chartData = buildChartData(timeRange);
 
   // Compute summary stats for the full period
