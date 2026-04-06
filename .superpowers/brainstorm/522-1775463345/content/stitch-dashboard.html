@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verve – Stitch Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary:        #a8ffe1;
+    --primary-dim:    #00eabb;
+    --primary-container: #00fcca;
+    --secondary:      #fc64ca;
+    --tertiary:       #e69dff;
+    --bg:             #0a0e14;
+    --surface:        #0a0e14;
+    --surface-low:    #0f141a;
+    --surface-cnt:    #151a21;
+    --surface-high:   #1b2028;
+    --surface-highest:#20262f;
+    --outline:        #44484f;
+    --on-surface:     #f1f3fc;
+    --on-surface-var: #a8abb3;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--on-surface);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(rgba(68,72,79,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(68,72,79,.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  h1 { font-size: 13px; font-family: 'Space Grotesk', sans-serif; color: var(--on-surface-var); padding: 16px 24px 12px; border-bottom: 1px solid rgba(68,72,79,.3); letter-spacing: .05em; }
+
+  /* ── Header ── */
+  header {
+    background: var(--bg);
+    border-bottom: none;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
+  .logo-kanji { color: var(--primary-container); text-shadow: 0 0 10px rgba(0,252,202,.5); }
+  .header-status { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--outline); }
+  .header-divider { height: 1px; background: linear-gradient(to right, transparent, rgba(68,72,79,.2), transparent); }
+
+  /* ── Page ── */
+  .page { max-width: 540px; margin: 0 auto; padding: 32px 24px 100px; display: flex; flex-direction: column; gap: 40px; }
+
+  /* ── Hero ── */
+  .hero { position: relative; }
+  .hero-bg-text { position: absolute; top: -16px; left: -8px; font-family: 'Space Grotesk', sans-serif; font-weight: 900; font-size: 72px; color: rgba(168,255,225,.06); text-transform: uppercase; pointer-events: none; line-height: 1; letter-spacing: -.03em; }
+  .hero-tag { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); margin-bottom: 8px; }
+  .hero-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; text-transform: uppercase; letter-spacing: -.03em; color: var(--on-surface); line-height: 1.1; margin-bottom: 24px; }
+  .hero-title .kanji { color: var(--primary-container); text-shadow: 0 0 10px rgba(0,252,202,.5); }
+
+  .hero-return { border-left: 2px solid rgba(168,255,225,.3); padding-left: 16px; padding-top: 8px; padding-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .hero-return-left .label { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--outline); margin-bottom: 4px; }
+  .big-number { font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 700; color: var(--primary-container); text-shadow: 0 0 20px rgba(0,252,202,.4); line-height: 1; }
+  .hero-badge { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--secondary); background: rgba(252,100,202,.1); border: 1px solid rgba(252,100,202,.2); padding: 3px 8px; }
+
+  /* ── Section header ── */
+  .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .section-head-left { display: flex; align-items: center; gap: 8px; }
+  .section-accent { width: 4px; height: 16px; background: var(--primary); flex-shrink: 0; }
+  .section-accent.pink { background: var(--secondary); }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--on-surface); }
+  .section-code { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; color: var(--outline); letter-spacing: .1em; }
+
+  /* ── Perf chart card ── */
+  .clip-corner { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+  .chart-wrap { background: var(--surface-low); border: 1px solid rgba(68,72,79,.15); padding: 20px; position: relative; overflow: hidden; }
+  .chart-wrap::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 2px 2px, rgba(68,72,79,.15) 1px, transparent 0); background-size: 16px 16px; pointer-events: none; }
+  .chart-ticker { position: absolute; top: 16px; right: 16px; text-align: right; }
+  .chart-ticker .lbl { font-family: 'Space Grotesk', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: .14em; color: rgba(168,255,225,.4); text-transform: uppercase; }
+  .chart-ticker .val { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; color: var(--primary); text-shadow: 0 0 8px rgba(168,255,225,.4); }
+  svg.chart { width: 100%; height: 120px; filter: drop-shadow(0 0 8px rgba(0,252,202,.25)); }
+
+  .stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 1px; }
+  .stat-cell { background: var(--surface-high); padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; }
+  .stat-cell .lbl { font-family: 'Space Grotesk', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--outline); }
+  .stat-cell .val { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; }
+  .val-primary { color: var(--primary); }
+  .val-secondary { color: var(--secondary); }
+  .val-white { color: var(--on-surface); }
+
+  /* ── Wins strip ── */
+  .wins-wrap { background: var(--surface-low); border: 1px solid rgba(68,72,79,.15); padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .wins-label { font-family: 'Space Grotesk', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--outline); flex-shrink: 0; }
+  .win-item { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; }
+  .win-sym { color: var(--on-surface); }
+  .win-pct { color: var(--primary); margin-left: 3px; }
+  .win-sep { color: rgba(68,72,79,.5); }
+
+  /* ── Brief cards ── */
+  .brief-card { background: var(--surface-cnt); border-left: 1px solid rgba(168,255,225,.2); padding: 16px; position: relative; transition: border-color .2s; cursor: default; }
+  .brief-card:hover { border-left-color: var(--primary); }
+  .brief-card.pink { border-left-color: rgba(252,100,202,.2); }
+  .brief-card.pink:hover { border-left-color: var(--secondary); }
+  .brief-card.purple { border-left-color: rgba(230,157,255,.2); }
+  .brief-card.purple:hover { border-left-color: var(--tertiary); }
+  .brief-card + .brief-card { margin-top: 8px; }
+
+  .brief-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .brief-name { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .brief-name.primary { color: var(--on-surface); }
+  .brief-badge { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border: 1px solid; }
+  .brief-badge.cyan { color: var(--primary); background: rgba(168,255,225,.08); border-color: rgba(168,255,225,.2); }
+  .brief-badge.pink { color: var(--secondary); background: rgba(252,100,202,.08); border-color: rgba(252,100,202,.2); }
+  .brief-badge.muted { color: var(--outline); background: transparent; border-color: rgba(68,72,79,.2); }
+  .brief-body { font-size: 11px; color: var(--on-surface-var); line-height: 1.6; }
+  .brief-footer { margin-top: 10px; display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--outline); opacity: .6; }
+  /* corner bracket */
+  .brief-card::after { content: ''; position: absolute; top: 0; right: 0; width: 8px; height: 8px; border-top: 1px solid rgba(68,72,79,.3); border-right: 1px solid rgba(68,72,79,.3); }
+
+  /* ── Commentary ── */
+  .commentary-card { background: var(--surface-cnt); border-left: 1px solid rgba(168,255,225,.2); padding: 16px; position: relative; transition: border-color .2s; }
+  .commentary-card:hover { border-left-color: var(--primary); }
+  .commentary-card + .commentary-card { margin-top: 8px; }
+  .commentary-card::after { content: ''; position: absolute; top: 0; right: 0; width: 8px; height: 8px; border-top: 1px solid rgba(68,72,79,.3); border-right: 1px solid rgba(68,72,79,.3); }
+  .c-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .c-avatar { width: 32px; height: 32px; background: var(--surface-high); border: 1px solid rgba(168,255,225,.2); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; color: var(--primary); flex-shrink: 0; }
+  .c-name { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; color: var(--on-surface); }
+  .c-role { font-family: 'Space Grotesk', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--outline); margin-top: 1px; }
+  .c-date { margin-left: auto; font-family: 'Space Grotesk', sans-serif; font-size: 9px; color: var(--outline); }
+  .c-tag { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); background: rgba(168,255,225,.08); border: 1px solid rgba(168,255,225,.15); padding: 2px 8px; }
+  .c-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--on-surface); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .03em; }
+  .c-body { font-size: 11px; color: var(--on-surface-var); line-height: 1.6; }
+
+  /* locked */
+  .locked-inner { filter: blur(4px); pointer-events: none; user-select: none; opacity: .35; }
+  .lock-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .lock-label { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--outline); }
+  .lock-title { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; color: var(--on-surface); text-transform: uppercase; letter-spacing: .05em; }
+  .lock-sub { font-size: 11px; color: var(--on-surface-var); }
+  .lock-btn { background: var(--primary-container); color: #004535; font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 7px 18px; border: none; cursor: pointer; margin-top: 4px; box-shadow: inset 0 0 8px rgba(0,255,204,.3); }
+
+  /* ── Bottom nav ── */
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,14,20,.92); backdrop-filter: blur(16px); display: flex; justify-content: space-around; align-items: center; padding: 12px 16px 16px; box-shadow: 0 -4px 20px rgba(0,255,204,.08); border-top: 1px solid rgba(68,72,79,.2); z-index: 50; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 12px; font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--outline); text-decoration: none; transition: color .2s; }
+  .nav-item.active { color: var(--primary-container); background: rgba(0,252,202,.08); border-top: 2px solid var(--primary-container); padding-top: 4px; box-shadow: inset 0 0 8px rgba(0,255,204,.2); }
+  .nav-item:hover:not(.active) { color: var(--secondary); }
+  .nav-icon { font-size: 20px; line-height: 1; }
+
+  /* system footer */
+  .sys-footer { border-top: 1px solid rgba(68,72,79,.2); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; opacity: .25; }
+  .sys-id { font-family: 'Space Grotesk', sans-serif; }
+  .sys-id .l1 { font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+  .sys-id .l2 { font-size: 10px; font-weight: 700; margin-top: 2px; }
+  .sys-dots { display: flex; gap: 12px; }
+  .sys-dot { width: 6px; height: 6px; }
+  .sys-dot.cyan { background: var(--primary); animation: pulse 2s infinite; }
+  .sys-dot.pink { background: var(--secondary); }
+  .sys-dot.purple { background: var(--tertiary); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* live call */
+  .call-card { background: var(--surface-low); border: 1px solid rgba(68,72,79,.15); border-left: 1px solid rgba(252,100,202,.3); padding: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; position: relative; }
+  .call-card::after { content: ''; position: absolute; top: 0; right: 0; width: 8px; height: 8px; border-top: 1px solid rgba(68,72,79,.3); border-right: 1px solid rgba(68,72,79,.3); }
+  .call-live { font-family: 'Space Grotesk', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ef4444; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.2); padding: 2px 8px; flex-shrink: 0; }
+  .call-info { flex: 1; }
+  .call-title { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--on-surface); margin-bottom: 3px; }
+  .call-sub { font-size: 10px; color: var(--on-surface-var); }
+  .cd { display: flex; gap: 4px; }
+  .cd-unit { background: var(--surface-high); padding: 6px 10px; text-align: center; }
+  .cd-num { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--secondary); line-height: 1; }
+  .cd-lbl { font-family: 'Space Grotesk', sans-serif; font-size: 7px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--outline); margin-top: 2px; }
+  .call-btn { background: var(--primary-container); color: #004535; font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 7px 14px; flex-shrink: 0; box-shadow: inset 0 0 8px rgba(0,255,204,.3); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VERVE CAPITAL <span class="logo-kanji">資本</span></div>
+  <div class="header-status">[SYSTEM_OPERATIONAL]</div>
+</header>
+<div class="header-divider"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">VERVE</div>
+    <div style="position:relative;z-index:1;">
+      <div class="hero-tag">[SYSTEM_OPERATIONAL]</div>
+      <div class="hero-title">VERVE CAPITAL <span class="kanji">資本</span></div>
+      <div class="hero-return">
+        <div class="hero-return-left">
+          <div class="label">Return Since Inception</div>
+          <div class="big-number">+142.8%</div>
+        </div>
+        <div class="hero-badge">Core_Alpha</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO PERFORMANCE -->
+  <section>
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-accent"></div>
+        <div class="section-title">Portfolio Performance 資産</div>
+      </div>
+      <div class="section-code">[SEC_PORT: A-01]</div>
+    </div>
+
+    <div class="chart-wrap clip-corner">
+      <div class="chart-ticker">
+        <div class="lbl">LIVE_TICKER</div>
+        <div class="val">$4,821,092.42</div>
+      </div>
+      <svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="cg" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#00fcca" stop-opacity=".2"/>
+            <stop offset="100%" stop-color="#00fcca" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,100 Q50,90 80,72 T150,76 T220,48 T300,56 T400,24 L400,120 L0,120 Z" fill="url(#cg)"/>
+        <path d="M0,100 Q50,90 80,72 T150,76 T220,48 T300,56 T400,24" fill="none" stroke="#00fcca" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="400" cy="24" r="4" fill="#00fcca" style="animation:pulse 2s infinite"/>
+      </svg>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-cell"><div class="lbl">Total Return</div><div class="val val-primary">+142.8%</div></div>
+      <div class="stat-cell"><div class="lbl">This Month</div><div class="val val-secondary">+12.4%</div></div>
+      <div class="stat-cell"><div class="lbl">Members</div><div class="val val-white">14,292</div></div>
+    </div>
+  </section>
+
+  <!-- RECENT WINS -->
+  <section>
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-accent"></div>
+        <div class="section-title">Recent Wins 実績</div>
+      </div>
+      <div class="section-code">[VERIFIED]</div>
+    </div>
+    <div class="wins-wrap">
+      <div class="wins-label">[CLOSED_POS]</div>
+      <span class="win-item"><span class="win-sym">TSLA</span><span class="win-pct">+112.8%</span></span>
+      <span class="win-sep">·</span>
+      <span class="win-item"><span class="win-sym">NVDA</span><span class="win-pct">+82.4%</span></span>
+      <span class="win-sep">·</span>
+      <span class="win-item"><span class="win-sym">AAPL</span><span class="win-pct">+24.5%</span></span>
+      <span class="win-sep">·</span>
+      <span class="win-item"><span class="win-sym">MSFT</span><span class="win-pct">+35.2%</span></span>
+    </div>
+  </section>
+
+  <!-- LIVE CALL -->
+  <div class="call-card">
+    <div class="call-live">● LIVE_SOON</div>
+    <div class="call-info">
+      <div class="call-title">Global Strategy Session</div>
+      <div class="call-sub">Members only · 14,292 joining</div>
+    </div>
+    <div class="cd">
+      <div class="cd-unit"><div class="cd-num">02</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-unit"><div class="cd-num">14</div><div class="cd-lbl">Hrs</div></div>
+      <div class="cd-unit"><div class="cd-num">32</div><div class="cd-lbl">Min</div></div>
+    </div>
+    <div class="call-btn">Reserve_Spot</div>
+  </div>
+
+  <!-- MARKET BRIEF -->
+  <section>
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-accent pink"></div>
+        <div class="section-title">Market Brief 洞察</div>
+      </div>
+      <div class="section-code">[ANALYST_FEED]</div>
+    </div>
+
+    <div class="brief-card">
+      <div class="brief-head">
+        <div class="brief-name primary">SEMICONDUCTOR RALLY</div>
+        <div class="brief-badge cyan">[LONG: ロング]</div>
+      </div>
+      <div class="brief-body">NVDA leads on Blackwell demand. Supply chain checks confirm sustained momentum. We're positioned long into Q4.</div>
+      <div class="brief-footer"><span>V-Net Terminal</span><span>08:42 UTC</span></div>
+    </div>
+
+    <div class="brief-card pink">
+      <div class="brief-head">
+        <div class="brief-name primary">FED PIVOT INCOMING</div>
+        <div class="brief-badge pink">[BULLISH: 強気]</div>
+      </div>
+      <div class="brief-body">2 cuts expected this year. Tech multiples re-rate as rates compress — growth plays favoured.</div>
+      <div class="brief-footer"><span>Macro Analysis</span><span>07:15 UTC</span></div>
+    </div>
+
+    <div class="brief-card purple">
+      <div class="brief-head">
+        <div class="brief-name primary">ENERGY HEADWINDS</div>
+        <div class="brief-badge muted">[REDUCE: 削減]</div>
+      </div>
+      <div class="brief-body">OPEC+ uncertainty + DXY strength. Rotated out of XLE last week. Timing proved correct.</div>
+      <div class="brief-footer"><span>Sector Intel</span><span>04:30 UTC</span></div>
+    </div>
+  </section>
+
+  <!-- ANALYST COMMENTARY -->
+  <section>
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-accent"></div>
+        <div class="section-title">Analyst Commentary 分析</div>
+      </div>
+      <div class="section-code">[SEC_BRIEF: B-02]</div>
+    </div>
+
+    <div class="commentary-card">
+      <div class="c-meta">
+        <div class="c-avatar">M</div>
+        <div>
+          <div class="c-name">Markus Vance</div>
+          <div class="c-role">Lead Analyst</div>
+        </div>
+        <div class="c-date">Oct 24</div>
+        <div class="c-tag">Macro</div>
+      </div>
+      <div class="c-title">The Fed's Pivot &amp; Tech Momentum</div>
+      <div class="c-body">Volatility expected to decrease as macro indicators stabilise. Positioned for a sustained rally in semiconductors. Key support levels to hold throughout the quarter...</div>
+    </div>
+
+    <div class="commentary-card" style="position:relative;">
+      <div class="locked-inner">
+        <div class="c-meta">
+          <div class="c-avatar">E</div>
+          <div>
+            <div class="c-name">Elena Vance</div>
+            <div class="c-role">Senior Analyst</div>
+          </div>
+          <div class="c-date">Oct 22</div>
+          <div class="c-tag">Consumer</div>
+        </div>
+        <div class="c-title">Consumer Spending Resilience</div>
+        <div class="c-body">Despite inflationary pressures, high-end consumer spending remains robust. Strong performance in luxury retail and travel sectors...</div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-label">[ACCESS_DENIED]</div>
+        <div class="lock-title">Members Only</div>
+        <div class="lock-sub">Upgrade to read full analysis</div>
+        <button class="lock-btn">Unlock_Commentary</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Footer -->
+  <div class="sys-footer">
+    <div class="sys-id">
+      <div class="l1">Operator Session</div>
+      <div class="l2">ID: 8829-X-TERMINAL</div>
+    </div>
+    <div class="sys-dots">
+      <div class="sys-dot cyan"></div>
+      <div class="sys-dot pink"></div>
+      <div class="sys-dot purple"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Nav -->
+<nav>
+  <a class="nav-item active" href="#">
+    <div class="nav-icon">⊞</div>
+    Dashboard 主
+  </a>
+  <a class="nav-item" href="#">
+    <div class="nav-icon">◈</div>
+    Portfolio 資産
+  </a>
+  <a class="nav-item" href="#">
+    <div class="nav-icon">◉</div>
+    Insights 洞察
+  </a>
+  <a class="nav-item" href="#">
+    <div class="nav-icon">◎</div>
+    Profile ユーザー
+  </a>
+</nav>
+
+</body>
+</html>

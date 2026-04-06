@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verve – Page Redesign Overview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0f1e; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; padding: 24px; }
+
+  h1 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .lead { color: #7a8ab0; font-size: 13px; margin-bottom: 28px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .page-card { background: #111827; border: 1px solid #1e2d4a; border-radius: 16px; overflow: hidden; cursor: pointer; transition: border-color .2s, transform .15s; }
+  .page-card:hover { border-color: #00b8d9; transform: translateY(-2px); }
+  .page-card.selected { border-color: #00b8d9; box-shadow: 0 0 0 2px rgba(0,184,217,.25); }
+
+  .page-card-header { background: #0d1a2e; padding: 14px 18px; border-bottom: 1px solid #1e2d4a; display: flex; align-items: center; gap: 10px; }
+  .page-badge { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: #00b8d9; color: #0a0f1e; padding: 2px 8px; border-radius: 4px; }
+  .page-name { font-size: 14px; font-weight: 700; color: #fff; }
+  .page-desc { font-size: 11px; color: #7a8ab0; margin-top: 1px; }
+
+  .page-card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+  /* Mini widget mockups */
+  .widget { background: #0d1a2e; border: 1px solid #1e2d4a; border-radius: 10px; padding: 12px; }
+  .widget-title { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7a8ab0; margin-bottom: 8px; }
+
+  .stat-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .stat-pill { background: #111827; border: 1px solid #1e2d4a; border-radius: 8px; padding: 6px 10px; flex: 1; min-width: 80px; }
+  .stat-pill .label { font-size: 9px; color: #7a8ab0; text-transform: uppercase; letter-spacing: .06em; }
+  .stat-pill .val { font-size: 15px; font-weight: 700; color: #fff; line-height: 1.2; margin-top: 1px; }
+  .stat-pill .val.green { color: #22c55e; }
+  .stat-pill .val.red { color: #ef4444; }
+  .stat-pill .val.cyan { color: #00b8d9; }
+
+  /* Index bar */
+  .index-bar { display: flex; gap: 6px; }
+  .index-item { flex: 1; background: #111827; border: 1px solid #1e2d4a; border-radius: 8px; padding: 7px 10px; text-align: center; }
+  .index-item .name { font-size: 9px; font-weight: 700; color: #7a8ab0; text-transform: uppercase; }
+  .index-item .price { font-size: 13px; font-weight: 700; color: #fff; margin: 2px 0; }
+  .index-item .chg { font-size: 10px; font-weight: 700; }
+  .up { color: #22c55e; }
+  .dn { color: #ef4444; }
+
+  /* Heat map */
+  .heatmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .hm-cell { border-radius: 6px; padding: 7px 5px; text-align: center; font-size: 10px; font-weight: 700; }
+  .hm-strong { background: #15532e; color: #22c55e; }
+  .hm-mid { background: #14532d80; color: #4ade80; }
+  .hm-flat { background: #1e2d4a; color: #7a8ab0; }
+  .hm-neg { background: #7f1d1d80; color: #f87171; }
+  .hm-strong-neg { background: #7f1d1d; color: #ef4444; }
+
+  /* Movers */
+  .mover-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #1e2d4a20; }
+  .mover-row:last-child { border-bottom: none; }
+  .mover-sym { font-size: 12px; font-weight: 700; color: #fff; }
+  .mover-name { font-size: 10px; color: #7a8ab0; }
+  .mover-chg { font-size: 12px; font-weight: 700; }
+
+  /* Pie chart (CSS) */
+  .pie-wrap { display: flex; align-items: center; gap: 16px; }
+  .pie { width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(
+    #00b8d9 0% 42%,
+    #6366f1 42% 60%,
+    #a78bfa 60% 75%,
+    #34d399 75% 85%,
+    #fb923c 85% 93%,
+    #f87171 93% 100%
+  ); flex-shrink: 0; position: relative; }
+  .pie::after { content: ''; position: absolute; inset: 22px; background: #0d1a2e; border-radius: 50%; }
+  .legend { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .legend-row { display: flex; align-items: center; gap: 5px; font-size: 10px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .legend-sym { font-weight: 700; color: #fff; width: 36px; }
+  .legend-pct { color: #7a8ab0; margin-left: auto; }
+
+  /* Performance line */
+  .perf-line { width: 100%; height: 40px; }
+
+  /* Holdings table mini */
+  .mini-table { width: 100%; font-size: 10px; }
+  .mini-table th { color: #7a8ab0; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 4px; text-align: left; }
+  .mini-table td { padding: 4px 4px; color: #e2e8f0; border-top: 1px solid #1e2d4a30; }
+  .mini-table .sym { font-weight: 700; color: #00b8d9; }
+  .mini-table .ret { font-weight: 700; }
+
+  /* Fear/Greed gauge */
+  .gauge-row { display: flex; align-items: center; gap: 12px; }
+  .gauge-arc { width: 60px; height: 30px; background: linear-gradient(to right, #ef4444, #fb923c, #facc15, #22c55e); border-radius: 60px 60px 0 0; position: relative; overflow: hidden; }
+  .gauge-val { font-size: 18px; font-weight: 800; color: #facc15; }
+  .gauge-label { font-size: 10px; color: #7a8ab0; }
+  .gauge-needle { position: absolute; bottom: 0; left: 50%; width: 2px; height: 28px; background: #fff; transform-origin: bottom center; transform: translateX(-50%) rotate(-30deg); border-radius: 2px; }
+
+  /* CTA banner */
+  .cta-banner { background: linear-gradient(135deg, #0a1628, #0d1f3c); border: 1px solid #00b8d940; border-radius: 10px; padding: 12px; text-align: center; }
+  .cta-banner .cta-title { font-size: 11px; font-weight: 700; color: #00b8d9; margin-bottom: 4px; }
+  .cta-banner .cta-sub { font-size: 10px; color: #7a8ab0; }
+  .cta-btn { display: inline-block; margin-top: 8px; background: #00b8d9; color: #0a0f1e; font-size: 10px; font-weight: 700; padding: 5px 14px; border-radius: 6px; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* SVG sparkline */
+  svg.spark { width: 100%; height: 36px; }
+</style>
+</head>
+<body>
+
+<h1>Verve — Page Redesign Direction</h1>
+<p class="lead">Two distinct pages with clear identities. Click a page to select it and tell me what you think in the terminal.</p>
+
+<div class="split">
+
+  <!-- DASHBOARD -->
+  <div class="page-card" data-choice="dashboard" onclick="toggleSelect(this)">
+    <div class="page-card-header">
+      <div>
+        <div class="page-name">Dashboard <span class="page-badge">Market Overview</span></div>
+        <div class="page-desc">Macro market pulse — indices, sectors, movers, sentiment</div>
+      </div>
+    </div>
+    <div class="page-card-body">
+
+      <!-- Index bar -->
+      <div class="widget">
+        <div class="widget-title">Live Indices</div>
+        <div class="index-bar">
+          <div class="index-item"><div class="name">S&P 500</div><div class="price">5,204</div><div class="chg up">▲ +0.82%</div></div>
+          <div class="index-item"><div class="name">NASDAQ</div><div class="price">18,340</div><div class="chg up">▲ +1.14%</div></div>
+          <div class="index-item"><div class="name">DOW</div><div class="price">38,980</div><div class="chg dn">▼ −0.21%</div></div>
+          <div class="index-item"><div class="name">VIX</div><div class="price">14.2</div><div class="chg dn">▼ −1.8%</div></div>
+        </div>
+      </div>
+
+      <!-- Sector heat map -->
+      <div class="widget">
+        <div class="widget-title">Sector Performance Today</div>
+        <div class="heatmap">
+          <div class="hm-cell hm-strong">Tech<br>+2.1%</div>
+          <div class="hm-cell hm-strong">Semi<br>+3.4%</div>
+          <div class="hm-cell hm-mid">Fin<br>+0.8%</div>
+          <div class="hm-cell hm-flat">Health<br>+0.1%</div>
+          <div class="hm-cell hm-flat">Cons<br>−0.0%</div>
+          <div class="hm-cell hm-neg">Energy<br>−1.2%</div>
+          <div class="hm-cell hm-neg">Util<br>−0.9%</div>
+          <div class="hm-cell hm-strong-neg">RE<br>−2.1%</div>
+        </div>
+      </div>
+
+      <!-- Top movers + Fear/Greed row -->
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div class="widget">
+          <div class="widget-title">Top Movers</div>
+          <div class="mover-row"><div><div class="mover-sym">NVDA</div><div class="mover-name">Semiconductors</div></div><div class="mover-chg up">+6.4%</div></div>
+          <div class="mover-row"><div><div class="mover-sym">TSLA</div><div class="mover-name">Automotive</div></div><div class="mover-chg up">+3.1%</div></div>
+          <div class="mover-row"><div><div class="mover-sym">XLE</div><div class="mover-name">Energy ETF</div></div><div class="mover-chg dn">−1.8%</div></div>
+        </div>
+        <div class="widget">
+          <div class="widget-title">Fear & Greed</div>
+          <div class="gauge-row">
+            <div class="gauge-arc"><div class="gauge-needle"></div></div>
+            <div><div class="gauge-val">68</div><div class="gauge-label">Greed</div></div>
+          </div>
+          <div style="margin-top:8px;">
+            <div style="font-size:10px; color:#7a8ab0; margin-bottom:4px;">Market Breadth</div>
+            <div style="background:#1e2d4a; border-radius:4px; height:5px; overflow:hidden;"><div style="background:#22c55e; height:100%; width:62%;"></div></div>
+            <div style="font-size:9px; color:#7a8ab0; margin-top:2px;">62% stocks above 200D MA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Brief placeholder -->
+      <div class="widget">
+        <div class="widget-title">AI Market Brief</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:80px; background:#111827; border-radius:6px; padding:7px 8px; font-size:10px; color:#e2e8f0;">📈 <strong>Semi rally</strong> — NVDA leads on Blackwell demand</div>
+          <div style="flex:1; min-width:80px; background:#111827; border-radius:6px; padding:7px 8px; font-size:10px; color:#e2e8f0;">🏦 <strong>Fed minutes</strong> — 2 cuts expected this year</div>
+          <div style="flex:1; min-width:80px; background:#111827; border-radius:6px; padding:7px 8px; font-size:10px; color:#e2e8f0;">⚡ <strong>Energy</strong> — OPEC+ uncertainty weighs</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="page-card" data-choice="portfolio" onclick="toggleSelect(this)">
+    <div class="page-card-header">
+      <div>
+        <div class="page-name">Portfolio <span class="page-badge" style="background:#6366f1;">Our Picks</span></div>
+        <div class="page-desc">Fund's recommended allocation — live positions & performance</div>
+      </div>
+    </div>
+    <div class="page-card-body">
+
+      <!-- Stats row -->
+      <div class="stat-row">
+        <div class="stat-pill"><div class="label">Total Return</div><div class="val green">+142.8%</div></div>
+        <div class="stat-pill"><div class="label">This Month</div><div class="val green">+12.4%</div></div>
+        <div class="stat-pill"><div class="label">Portfolio Value</div><div class="val cyan">$142,850</div></div>
+        <div class="stat-pill"><div class="label">Best Hold</div><div class="val">TSLA</div></div>
+      </div>
+
+      <!-- Pie chart + legend -->
+      <div class="widget">
+        <div class="widget-title">Recommended Allocation</div>
+        <div class="pie-wrap">
+          <div class="pie"></div>
+          <div class="legend">
+            <div class="legend-row"><div class="legend-dot" style="background:#00b8d9"></div><span class="legend-sym">AAPL</span><div style="flex:1;background:#1e2d4a;height:4px;border-radius:2px;overflow:hidden;"><div style="background:#00b8d9;height:100%;width:42%"></div></div><span class="legend-pct">42%</span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:#6366f1"></div><span class="legend-sym">TSLA</span><div style="flex:1;background:#1e2d4a;height:4px;border-radius:2px;overflow:hidden;"><div style="background:#6366f1;height:100%;width:18%"></div></div><span class="legend-pct">18%</span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:#a78bfa"></div><span class="legend-sym">NVDA</span><div style="flex:1;background:#1e2d4a;height:4px;border-radius:2px;overflow:hidden;"><div style="background:#a78bfa;height:100%;width:15%"></div></div><span class="legend-pct">15%</span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:#34d399"></div><span class="legend-sym">MSFT</span><div style="flex:1;background:#1e2d4a;height:4px;border-radius:2px;overflow:hidden;"><div style="background:#34d399;height:100%;width:10%"></div></div><span class="legend-pct">10%</span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:#fb923c"></div><span class="legend-sym">AMZN</span><div style="flex:1;background:#1e2d4a;height:4px;border-radius:2px;overflow:hidden;"><div style="background:#fb923c;height:100%;width:8%"></div></div><span class="legend-pct">8%</span></div>
+            <div class="legend-row"><div class="legend-dot" style="background:#f87171"></div><span class="legend-sym">GOOGL</span><div style="flex:1;background:#1e2d4a;height:4px;border-radius:2px;overflow:hidden;"><div style="background:#f87171;height:100%;width:7%"></div></div><span class="legend-pct">7%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance curve -->
+      <div class="widget">
+        <div class="widget-title">Performance Since Inception</div>
+        <svg class="spark" viewBox="0 0 300 40" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00b8d9" stop-opacity=".4"/>
+              <stop offset="100%" stop-color="#00b8d9" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 38 L25 34 L50 36 L75 28 L100 30 L125 22 L150 24 L175 14 L200 18 L225 8 L250 12 L275 4 L300 2 L300 40 L0 40Z" fill="url(#g)"/>
+          <path d="M0 38 L25 34 L50 36 L75 28 L100 30 L125 22 L150 24 L175 14 L200 18 L225 8 L250 12 L275 4 L300 2" fill="none" stroke="#00b8d9" stroke-width="2"/>
+        </svg>
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          {['1W','1M','3M','YTD','MAX'].map ? '' : ''}
+          <span style="background:#00b8d9;color:#0a0f1e;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;">MAX</span>
+          <span style="color:#7a8ab0;font-size:9px;font-weight:700;padding:2px 7px;">YTD</span>
+          <span style="color:#7a8ab0;font-size:9px;font-weight:700;padding:2px 7px;">3M</span>
+          <span style="color:#7a8ab0;font-size:9px;font-weight:700;padding:2px 7px;">1M</span>
+          <span style="color:#7a8ab0;font-size:9px;font-weight:700;padding:2px 7px;">1W</span>
+        </div>
+      </div>
+
+      <!-- Mini holdings table -->
+      <div class="widget">
+        <div class="widget-title">Live Positions</div>
+        <table class="mini-table">
+          <thead><tr><th>Asset</th><th>Alloc</th><th>Return</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sym">AAPL</span></td><td>42%</td><td class="ret up">+24.5%</td></tr>
+            <tr><td><span class="sym">TSLA</span></td><td>18%</td><td class="ret up">+112.8%</td></tr>
+            <tr><td><span class="sym">NVDA</span></td><td>15%</td><td class="ret up">+82.4%</td></tr>
+            <tr><td><span class="sym">GOOGL</span></td><td>7%</td><td class="ret dn">−5.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Free-user CTA -->
+      <div class="cta-banner">
+        <div class="cta-title">🔒 Unlock Full Portfolio Access</div>
+        <div class="cta-sub">See every position, entry price & allocation rationale</div>
+        <div class="cta-btn">Upgrade to Paid</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleSelect(el) {
+  document.querySelectorAll('.page-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  if (window.recordChoice) window.recordChoice(el.dataset.choice, el.querySelector('.page-name').textContent.trim());
+}
+</script>
+
+</body>
+</html>

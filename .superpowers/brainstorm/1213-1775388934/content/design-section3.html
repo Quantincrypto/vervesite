@@ -1,0 +1,126 @@
+<h2>Design — Section 3: New Functionality</h2>
+<p class="subtitle">Three features that make the app feel alive — and give free users more reasons to come back daily.</p>
+
+<div class="section">
+  <h3>1. AI Daily Market Brief (Gemini-powered)</h3>
+  <p style="font-size:13px;opacity:0.7;margin-top:4px;">The <code style="background:rgba(255,255,255,0.08);padding:1px 5px;border-radius:4px;">@google/genai</code> SDK is already installed but never used. A daily AI-generated brief on the dashboard gives free users a reason to open the app every morning — and teases the depth of paid analysis.</p>
+
+  <div class="mockup" style="margin-top:16px;">
+    <div class="mockup-header">Dashboard — AI Market Brief widget</div>
+    <div class="mockup-body">
+      <div style="background:#111827;border:1px solid rgba(0,184,217,0.2);border-radius:14px;padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:28px;height:28px;background:linear-gradient(135deg,#00b8d9,#8b5cf6);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;">✦</div>
+            <div>
+              <p style="color:#e2e8f0;font-weight:700;font-size:13px;margin:0;">AI Market Brief</p>
+              <p style="color:#64748b;font-size:11px;margin:0;">Generated today · Apr 5, 2026</p>
+            </div>
+          </div>
+          <span style="background:rgba(0,184,217,0.1);color:#00b8d9;font-size:10px;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:6px;letter-spacing:0.06em;">FREE</span>
+        </div>
+        <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin:0 0 14px;">Semiconductor momentum continues as <strong style="color:#e2e8f0;">NVDA</strong> and <strong style="color:#e2e8f0;">AMD</strong> both held key support levels overnight. Fed minutes released Thursday — expect volatility in rate-sensitive sectors. Energy is showing early rotation signals worth watching into the weekend.</p>
+        <div style="padding-top:14px;border-top:1px solid rgba(255,255,255,0.06);">
+          <p style="color:#64748b;font-size:12px;margin:0;">Want the full breakdown with our specific price targets and positioning? <a style="color:#00b8d9;font-weight:700;text-decoration:none;">Unlock paid access →</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:12px;opacity:0.6;margin-top:8px;">Brief is free — broad market context only. Specific picks, price targets, and "what we're doing with our portfolio" language is paid. Creates a daily habit loop for free users.</p>
+</div>
+
+<div class="section">
+  <h3>2. Notifications Panel (bell icon — currently does nothing)</h3>
+  <p style="font-size:13px;opacity:0.7;margin-top:4px;">Clicking the bell opens a slide-in panel. Free users see new commentary teasers and upgrade nudges. Paid users see report alerts and call reminders.</p>
+
+  <div class="mockup" style="margin-top:16px;">
+    <div class="mockup-header">Notifications panel — slide-in from right</div>
+    <div class="mockup-body" style="position:relative;min-height:280px;overflow:hidden;">
+      <div style="position:absolute;right:0;top:0;bottom:0;width:280px;background:#111827;border-left:1px solid rgba(255,255,255,0.08);padding:0;">
+        <div style="padding:16px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;">
+          <h4 style="color:#e2e8f0;font-weight:700;font-size:14px;margin:0;">Notifications</h4>
+          <span style="background:#00b8d9;color:#0d1117;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;">3 new</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div style="padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.04);">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="font-size:16px;flex-shrink:0;">📊</span>
+              <div>
+                <p style="color:#e2e8f0;font-size:12px;font-weight:600;margin:0 0 2px;">New report published</p>
+                <p style="color:#64748b;font-size:11px;margin:0 0 4px;">The Neural Sovereign — AI Infrastructure deep dive is live.</p>
+                <span style="background:rgba(0,184,217,0.1);color:#00b8d9;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;">🔒 Paid only</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.04);">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="font-size:16px;flex-shrink:0;">📅</span>
+              <div>
+                <p style="color:#e2e8f0;font-size:12px;font-weight:600;margin:0 0 2px;">Live call in 2 days</p>
+                <p style="color:#64748b;font-size:11px;margin:0;">Global Strategy Session — join 14,292 members live.</p>
+              </div>
+            </div>
+          </div>
+          <div style="padding:14px 16px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="font-size:16px;flex-shrink:0;">✦</span>
+              <div>
+                <p style="color:#e2e8f0;font-size:12px;font-weight:600;margin:0 0 2px;">Today's AI brief is ready</p>
+                <p style="color:#64748b;font-size:11px;margin:0;">Semiconductor momentum + Fed minutes preview.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;left:0;top:0;bottom:0;right:280px;background:rgba(0,0,0,0.4);backdrop-filter:blur(2px);"></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>3. Search Overlay (icon is imported but wired to nothing)</h3>
+  <p style="font-size:13px;opacity:0.7;margin-top:4px;">Cmd/Ctrl+K or clicking the search icon opens a full-screen search. Searches reports, education, commentary, and tickers. Locked results show a "Paid" badge.</p>
+
+  <div class="mockup" style="margin-top:16px;">
+    <div class="mockup-header">Search overlay</div>
+    <div class="mockup-body" style="background:rgba(0,0,0,0.7);display:flex;flex-direction:column;align-items:center;padding-top:32px;min-height:260px;">
+      <div style="width:100%;max-width:480px;">
+        <div style="background:#111827;border:1px solid rgba(0,184,217,0.3);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <span style="color:#64748b;font-size:16px;">🔍</span>
+          <span style="color:#64748b;font-size:14px;">Search reports, lessons, tickers...</span>
+          <span style="margin-left:auto;background:#1e293b;color:#64748b;font-size:10px;font-weight:700;padding:3px 7px;border-radius:5px;">ESC</span>
+        </div>
+        <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden;">
+          <div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);">
+            <p style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin:0;">Reports</p>
+          </div>
+          <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.04);">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <span style="font-size:14px;">📊</span>
+              <div>
+                <p style="color:#e2e8f0;font-size:13px;font-weight:600;margin:0;">The Neural Sovereign</p>
+                <p style="color:#64748b;font-size:11px;margin:0;">Artificial Intelligence</p>
+              </div>
+            </div>
+            <span style="background:rgba(0,184,217,0.1);color:#00b8d9;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;">PAID</span>
+          </div>
+          <div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);">
+            <p style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin:0;">Education</p>
+          </div>
+          <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <span style="font-size:14px;">🎓</span>
+              <div>
+                <p style="color:#e2e8f0;font-size:13px;font-weight:600;margin:0;">DCF Modeling</p>
+                <p style="color:#64748b;font-size:11px;margin:0;">Valuation lesson</p>
+              </div>
+            </div>
+            <span style="background:rgba(0,184,217,0.1);color:#00b8d9;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;">PAID</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:24px;">Happy with these? Reply in the terminal and I'll present the full design summary before we write the spec.</p>

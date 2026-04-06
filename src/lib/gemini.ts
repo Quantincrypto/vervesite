@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from '@google/genai';
+import { GoogleGenAI } from '@google/genai';
 import type { AIBriefData } from '../types';
 
 const PROMPT = `You are a financial news analyst. Return a JSON object (no markdown) with today's top 3 financial market stories and sector performance data.
@@ -22,10 +22,12 @@ export async function fetchMarketBrief(): Promise<AIBriefData> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error('GEMINI_API_KEY not set');
 
-  const genai = new GoogleGenerativeAI(apiKey);
-  const model = genai.getGenerativeModel({ model: 'gemini-2.0-flash' });
-  const result = await model.generateContent(PROMPT);
-  const raw = result.response.text();
+  const genai = new GoogleGenAI({ apiKey });
+  const result = await genai.models.generateContent({
+    model: 'gemini-2.0-flash',
+    contents: PROMPT,
+  });
+  const raw = result.text ?? '';
 
   // Strip markdown code fences if present
   const cleaned = raw.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '').trim();

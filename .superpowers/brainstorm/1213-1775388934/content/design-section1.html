@@ -1,0 +1,165 @@
+<h2>Design — Section 1: Conversion Layer</h2>
+<p class="subtitle">How locked content looks and feels. The biggest change from today. Does this direction feel right?</p>
+
+<div class="section">
+  <h3>New Upgrade Overlay (replaces the generic "Paid members only" card)</h3>
+  <p style="font-size:13px;opacity:0.7;margin-top:4px;">Each overlay is contextual to the content it's blocking. Value + social proof combined.</p>
+
+  <div class="split" style="margin-top:16px;">
+    <div class="mockup">
+      <div class="mockup-header">BEFORE — Current (generic)</div>
+      <div class="mockup-body" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:rgba(13,17,23,0.6);">
+        <div style="background:#111827;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px;text-align:center;max-width:240px;">
+          <div style="background:rgba(0,184,217,0.1);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">🔒</div>
+          <p style="color:#e2e8f0;font-weight:700;margin:0 0 6px;">🔒 Paid members only</p>
+          <p style="color:#64748b;font-size:12px;margin:0 0 14px;">Free members see the scoreboard. Paid members see the game plan.</p>
+          <button style="background:#00b8d9;color:#0d1117;font-weight:700;padding:8px 16px;border-radius:8px;border:none;font-size:12px;width:100%;">Upgrade — £30/month</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">AFTER — Contextual (value + social proof)</div>
+      <div class="mockup-body" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:rgba(13,17,23,0.6);">
+        <div style="background:#111827;border:1px solid rgba(0,184,217,0.25);border-radius:16px;padding:24px;max-width:260px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="font-size:20px;">📈</span>
+            <strong style="color:#e2e8f0;font-size:14px;">Unlock this report</strong>
+          </div>
+          <p style="color:#94a3b8;font-size:12px;margin:0 0 8px;line-height:1.5;"><strong style="color:#00b8d9;">The Neural Sovereign — AI Infrastructure</strong><br>Our portfolio is up +142.8% since inception. See exactly how.</p>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;">
+            <div style="display:flex;">
+              <div style="width:20px;height:20px;border-radius:50%;background:#00b8d9;border:2px solid #111827;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#0d1117;">S</div>
+              <div style="width:20px;height:20px;border-radius:50%;background:#8b5cf6;border:2px solid #111827;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:white;margin-left:-6px;">M</div>
+              <div style="width:20px;height:20px;border-radius:50%;background:#f59e0b;border:2px solid #111827;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#0d1117;margin-left:-6px;">J</div>
+            </div>
+            <span style="color:#64748b;font-size:11px;">47 members read this today</span>
+          </div>
+          <button style="background:#00b8d9;color:#0d1117;font-weight:700;padding:10px 16px;border-radius:8px;border:none;font-size:12px;width:100%;cursor:pointer;">Unlock Full Access — £30/mo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Portfolio — Aspirational Tease (never shows picks)</h3>
+  <p style="font-size:13px;opacity:0.7;margin-top:4px;">Free users see the returns and the chart. Never the tickers or allocations.</p>
+
+  <div class="mockup" style="margin-top:16px;">
+    <div class="mockup-header">Portfolio Holdings — Free user view</div>
+    <div class="mockup-body" style="padding:0;overflow:hidden;">
+      <div style="background:#0d1117;">
+        <!-- Stats row -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);">
+          <div style="background:#0d1117;padding:14px 16px;">
+            <p style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 4px;">Account Value</p>
+            <p style="color:#e2e8f0;font-size:20px;font-weight:700;margin:0;">$142,850</p>
+          </div>
+          <div style="background:#0d1117;padding:14px 16px;">
+            <p style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 4px;">Inception Return</p>
+            <p style="color:#22c55e;font-size:20px;font-weight:700;margin:0;">+142.8%</p>
+          </div>
+          <div style="background:#0d1117;padding:14px 16px;">
+            <p style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 4px;">This Month</p>
+            <p style="color:#22c55e;font-size:20px;font-weight:700;margin:0;">+12.4%</p>
+          </div>
+          <div style="background:#0d1117;padding:14px 16px;">
+            <p style="color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 4px;">Best Holding</p>
+            <p style="color:#00b8d9;font-size:20px;font-weight:700;margin:0;">🔒 ???</p>
+          </div>
+        </div>
+        <!-- Holdings table -->
+        <div style="position:relative;">
+          <!-- Locked rows (blurred) -->
+          <div style="filter:blur(5px);pointer-events:none;opacity:0.4;">
+            <div style="display:grid;grid-template-columns:1fr 160px 100px 80px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.04);align-items:center;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;background:#1e293b;border-radius:8px;"></div>
+                <div><div style="width:60px;height:10px;background:#334155;border-radius:4px;margin-bottom:4px;"></div><div style="width:40px;height:8px;background:#1e293b;border-radius:4px;"></div></div>
+              </div>
+              <div style="width:80px;height:8px;background:#1e293b;border-radius:4px;"></div>
+              <div style="text-align:right;color:#e2e8f0;font-weight:600;font-size:13px;">$59,997</div>
+              <div style="text-align:right;color:#22c55e;font-weight:700;font-size:13px;">+24.5%</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 160px 100px 80px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.04);align-items:center;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;background:#1e293b;border-radius:8px;"></div>
+                <div><div style="width:50px;height:10px;background:#334155;border-radius:4px;margin-bottom:4px;"></div><div style="width:35px;height:8px;background:#1e293b;border-radius:4px;"></div></div>
+              </div>
+              <div style="width:70px;height:8px;background:#1e293b;border-radius:4px;"></div>
+              <div style="text-align:right;color:#e2e8f0;font-weight:600;font-size:13px;">$25,713</div>
+              <div style="text-align:right;color:#22c55e;font-weight:700;font-size:13px;">+112.8%</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 160px 100px 80px;padding:12px 16px;align-items:center;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;background:#1e293b;border-radius:8px;"></div>
+                <div><div style="width:55px;height:10px;background:#334155;border-radius:4px;margin-bottom:4px;"></div><div style="width:42px;height:8px;background:#1e293b;border-radius:4px;"></div></div>
+              </div>
+              <div style="width:65px;height:8px;background:#1e293b;border-radius:4px;"></div>
+              <div style="text-align:right;color:#e2e8f0;font-weight:600;font-size:13px;">$21,427</div>
+              <div style="text-align:right;color:#22c55e;font-weight:700;font-size:13px;">+82.4%</div>
+            </div>
+          </div>
+          <!-- Upgrade overlay -->
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(13,17,23,0.7);backdrop-filter:blur(2px);">
+            <div style="background:#111827;border:1px solid rgba(0,184,217,0.25);border-radius:14px;padding:20px 24px;text-align:center;max-width:280px;">
+              <p style="color:#e2e8f0;font-weight:700;font-size:14px;margin:0 0 6px;">3 positions generating +82–112% returns</p>
+              <p style="color:#64748b;font-size:12px;margin:0 0 12px;">38 members bought in this week. See the exact tickers.</p>
+              <button style="background:#00b8d9;color:#0d1117;font-weight:700;padding:9px 16px;border-radius:8px;border:none;font-size:12px;width:100%;cursor:pointer;">Unlock Holdings — £30/mo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Reports — Tease the title, lock the content</h3>
+  <p style="font-size:13px;opacity:0.7;margin-top:4px;">Cards are fully visible and readable — but clicking them triggers the upgrade overlay. No full blur.</p>
+
+  <div class="mockup" style="margin-top:16px;">
+    <div class="mockup-header">Reports grid — Free user view</div>
+    <div class="mockup-body">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="background:#111827;border:1px solid rgba(0,184,217,0.3);border-radius:12px;padding:16px;position:relative;">
+          <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+            <span style="background:rgba(0,184,217,0.1);color:#00b8d9;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:3px 8px;border-radius:5px;">Artificial Intelligence</span>
+            <span style="color:#64748b;font-size:11px;">Oct 24</span>
+          </div>
+          <h4 style="color:#e2e8f0;font-weight:700;font-size:14px;margin:0 0 6px;">The Neural Sovereign</h4>
+          <p style="color:#64748b;font-size:12px;margin:0 0 12px;line-height:1.5;">Decentralized AI infrastructure and the companies leading the charge in 2024.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(255,255,255,0.05);">
+            <span style="color:#64748b;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">🔒 Paid only</span>
+            <span style="color:#00b8d9;font-size:12px;">→</span>
+          </div>
+        </div>
+        <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;opacity:0.6;">
+          <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+            <span style="background:rgba(0,184,217,0.1);color:#00b8d9;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:3px 8px;border-radius:5px;">Fintech</span>
+            <span style="color:#64748b;font-size:11px;">Oct 22</span>
+          </div>
+          <h4 style="color:#e2e8f0;font-weight:700;font-size:14px;margin:0 0 6px;">Stripe Terminal Analysis</h4>
+          <p style="color:#64748b;font-size:12px;margin:0 0 12px;line-height:1.5;">Physical hardware expansion and its impact on the private valuation trajectory.</p>
+          <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.05);">
+            <span style="color:#64748b;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">🔒 Paid only</span>
+          </div>
+        </div>
+        <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;opacity:0.6;">
+          <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+            <span style="background:rgba(0,184,217,0.1);color:#00b8d9;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:3px 8px;border-radius:5px;">Cloud</span>
+            <span style="color:#64748b;font-size:11px;">Oct 20</span>
+          </div>
+          <h4 style="color:#e2e8f0;font-weight:700;font-size:14px;margin:0 0 6px;">Vercel: The Frontend OS</h4>
+          <p style="color:#64748b;font-size:12px;margin:0 0 12px;line-height:1.5;">How the platform-as-a-service model is cannibalizing AWS market share.</p>
+          <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.05);">
+            <span style="color:#64748b;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">🔒 Paid only</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:24px;">Does this direction look right? Reply in the terminal — then I'll show Section 2: Onboarding + Micro-conversions.</p>

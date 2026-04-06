@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verve – Dashboard Redesign</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #080d1a; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; padding: 24px; }
+
+  h1 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .lead { color: #7a8ab0; font-size: 12px; margin-bottom: 24px; }
+
+  /* ── Page shell ── */
+  .page { background: #0d1425; border: 1px solid #1e2d4a; border-radius: 18px; overflow: hidden; max-width: 860px; margin: 0 auto; }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #060e1e 0%, #0a1828 50%, #061818 100%);
+    border-bottom: 1px solid #1e2d4a;
+    padding: 36px 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(1,249,198,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: #01F9C6; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .hero-eyebrow::before { content: ''; width: 20px; height: 1px; background: #01F9C6; }
+  .hero-title { font-size: 36px; font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 6px; }
+  .hero-title span { color: #01F9C6; }
+  .hero-sub { font-size: 13px; color: #7a8ab0; margin-bottom: 24px; max-width: 480px; line-height: 1.6; }
+
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-stat { }
+  .hero-stat .val { font-size: 26px; font-weight: 800; color: #fff; line-height: 1; }
+  .hero-stat .val.teal { color: #01F9C6; }
+  .hero-stat .val.green { color: #22c55e; }
+  .hero-stat .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #7a8ab0; margin-top: 4px; }
+
+  .hero-cta { margin-top: 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: #01F9C6; color: #060e1e; font-size: 12px; font-weight: 800; padding: 10px 22px; border-radius: 8px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; border: none; white-space: nowrap; }
+  .btn-secondary { font-size: 12px; font-weight: 600; color: #7a8ab0; display: flex; align-items: center; gap: 5px; }
+  .btn-secondary span { color: #01F9C6; }
+  .badge-proof { font-size: 10px; color: #5F8A8B; background: #111827; border: 1px solid #1e2d4a; border-radius: 6px; padding: 3px 9px; }
+
+  /* ── Verified badge ── */
+  .verified-strip { background: #060e1e; border-bottom: 1px solid #1e2d4a; padding: 10px 40px; display: flex; align-items: center; gap: 8px; }
+  .verified-dot { width: 6px; height: 6px; border-radius: 50%; background: #01F9C6; flex-shrink: 0; }
+  .verified-text { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #5F8A8B; }
+  .verified-text strong { color: #01F9C6; }
+  .verified-sep { color: #1e2d4a; margin: 0 4px; }
+
+  /* ── Wins ticker ── */
+  .wins-strip { background: #060e1e; border-bottom: 1px solid #1e2d4a; padding: 10px 40px; overflow: hidden; }
+  .wins-label { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5F8A8B; display: inline; margin-right: 16px; }
+  .wins-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .win-pill { display: flex; align-items: center; gap: 6px; }
+  .win-sym { font-size: 11px; font-weight: 800; color: #e2e8f0; }
+  .win-ret { font-size: 11px; font-weight: 700; color: #01F9C6; }
+  .win-sep { color: #1e2d4a; }
+
+  /* ── Page body ── */
+  .page-body { padding: 32px 40px; display: flex; flex-direction: column; gap: 28px; }
+
+  /* ── Section header ── */
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .section-title { font-size: 16px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .section-title::before { content: ''; width: 3px; height: 16px; background: #01F9C6; border-radius: 2px; display: block; }
+  .section-sub { font-size: 11px; color: #7a8ab0; }
+
+  /* ── Performance mini chart ── */
+  .chart-card { background: #111827; border: 1px solid #1e2d4a; border-radius: 12px; padding: 20px; }
+  .chart-kpis { display: flex; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+  .ckpi .val { font-size: 20px; font-weight: 800; }
+  .ckpi .lbl { font-size: 9px; color: #7a8ab0; text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+  svg.chart { width: 100%; height: 80px; }
+
+  /* ── Commentary ── */
+  .commentary-grid { display: flex; flex-direction: column; gap: 12px; }
+  .post-card { background: #111827; border: 1px solid #1e2d4a; border-radius: 12px; padding: 18px 20px; transition: border-color .2s; }
+  .post-card:hover { border-color: rgba(1,249,198,.25); }
+  .post-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: #1e2d4a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #01F9C6; flex-shrink: 0; border: 1px solid rgba(1,249,198,.2); }
+  .analyst-name { font-size: 12px; font-weight: 700; color: #e2e8f0; }
+  .analyst-role { font-size: 9px; color: #5F8A8B; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+  .post-date { margin-left: auto; font-size: 10px; color: #5F8A8B; }
+  .post-tag { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #01F9C6; background: rgba(1,249,198,.08); border: 1px solid rgba(1,249,198,.15); padding: 2px 8px; border-radius: 4px; }
+  .post-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .post-body { font-size: 12px; color: #7a8ab0; line-height: 1.65; }
+
+  /* Locked post */
+  .post-card.locked { position: relative; }
+  .post-card.locked .post-inner { filter: blur(4px); pointer-events: none; user-select: none; opacity: .45; }
+  .lock-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .lock-icon { font-size: 20px; }
+  .lock-title { font-size: 12px; font-weight: 700; color: #fff; }
+  .lock-sub { font-size: 11px; color: #7a8ab0; }
+  .lock-btn { background: #01F9C6; color: #060e1e; font-size: 10px; font-weight: 800; padding: 6px 16px; border-radius: 6px; text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+
+  /* ── Live call card ── */
+  .call-card { background: linear-gradient(135deg, #0a1828, #061818); border: 1px solid rgba(1,249,198,.2); border-radius: 12px; padding: 18px 20px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .call-badge { background: #ef4444; color: #fff; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; }
+  .call-info { flex: 1; }
+  .call-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .call-date { font-size: 11px; color: #7a8ab0; }
+  .call-countdown { display: flex; gap: 8px; }
+  .cd-unit { background: #111827; border: 1px solid #1e2d4a; border-radius: 7px; padding: 6px 10px; text-align: center; }
+  .cd-num { font-size: 16px; font-weight: 800; color: #01F9C6; line-height: 1; }
+  .cd-lbl { font-size: 8px; color: #7a8ab0; text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+  .call-cta { background: #01F9C6; color: #060e1e; font-size: 10px; font-weight: 800; padding: 8px 16px; border-radius: 7px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; flex-shrink: 0; }
+
+  /* ── AI Brief ── */
+  .brief-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .brief-card { background: #111827; border: 1px solid #1e2d4a; border-radius: 10px; padding: 14px; }
+  .brief-emoji { font-size: 18px; margin-bottom: 6px; }
+  .brief-headline { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .brief-detail { font-size: 11px; color: #7a8ab0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<h1>Dashboard — Fund Showcase Redesign</h1>
+<p class="lead">Full mockup of the new Dashboard. Scroll to see all sections.</p>
+
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="hero-eyebrow">Verve Capital · Est. 2023</div>
+    <div class="hero-title">We find the trades.<br>You <span>capture the gains.</span></div>
+    <div class="hero-sub">An active investment fund built on systematic research, proprietary algorithms, and decades of combined market experience.</div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="val teal">+142.8%</div>
+        <div class="lbl">Return Since Inception</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val green">+12.4%</div>
+        <div class="lbl">This Month</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">14,292</div>
+        <div class="lbl">Active Members</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">3+</div>
+        <div class="lbl">Years Track Record</div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <button class="btn-primary">See Our Full Portfolio</button>
+      <div class="btn-secondary">Already a member? <span>Sign in →</span></div>
+      <div class="badge-proof">🔒 14,292 members trust our picks</div>
+    </div>
+  </div>
+
+  <!-- ══ VERIFIED STRIP ══ -->
+  <div class="verified-strip">
+    <div class="verified-dot"></div>
+    <div class="verified-text">
+      <strong>Track record verified</strong> since Jan 2023
+      <span class="verified-sep">·</span>
+      Performance calculated on real positions
+      <span class="verified-sep">·</span>
+      Updated weekly
+    </div>
+  </div>
+
+  <!-- ══ WINS TICKER ══ -->
+  <div class="wins-strip">
+    <div class="wins-row">
+      <span class="wins-label">Recent wins</span>
+      <div class="win-pill"><span class="win-sym">TSLA</span><span class="win-ret">+112.8%</span></div>
+      <span class="win-sep">·</span>
+      <div class="win-pill"><span class="win-sym">NVDA</span><span class="win-ret">+82.4%</span></div>
+      <span class="win-sep">·</span>
+      <div class="win-pill"><span class="win-sym">AAPL</span><span class="win-ret">+24.5%</span></div>
+      <span class="win-sep">·</span>
+      <div class="win-pill"><span class="win-sym">MSFT</span><span class="win-ret">+35.2%</span></div>
+      <span class="win-sep">·</span>
+      <div class="win-pill"><span class="win-sym">AMZN</span><span class="win-ret">+12.6%</span></div>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- ══ PERFORMANCE CHART ══ -->
+    <div>
+      <div class="section-header">
+        <div class="section-title">Portfolio Performance</div>
+        <div class="section-sub">Since inception · Jan 2023</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-kpis">
+          <div class="ckpi"><div class="val" style="color:#01F9C6">+142.8%</div><div class="lbl">Total Return</div></div>
+          <div class="ckpi"><div class="val" style="color:#22c55e">+12.4%</div><div class="lbl">This Month</div></div>
+          <div class="ckpi"><div class="val" style="color:#e2e8f0">$142,850</div><div class="lbl">Portfolio Value</div></div>
+        </div>
+        <svg class="chart" viewBox="0 0 800 80" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#01F9C6" stop-opacity=".2"/>
+              <stop offset="100%" stop-color="#01F9C6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 76 L67 68 L133 72 L200 55 L267 59 L333 43 L400 47 L467 28 L533 35 L600 16 L667 23 L733 8 L800 4 L800 80 L0 80Z" fill="url(#cg)"/>
+          <path d="M0 76 L67 68 L133 72 L200 55 L267 59 L333 43 L400 47 L467 28 L533 35 L600 16 L667 23 L733 8 L800 4" fill="none" stroke="#01F9C6" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ══ LIVE CALL ══ -->
+    <div class="call-card">
+      <div class="call-badge">● Live Soon</div>
+      <div class="call-info">
+        <div class="call-title">Global Strategy Session</div>
+        <div class="call-date">Join 14,292 members — members only</div>
+      </div>
+      <div class="call-countdown">
+        <div class="cd-unit"><div class="cd-num">02</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-unit"><div class="cd-num">14</div><div class="cd-lbl">Hrs</div></div>
+        <div class="cd-unit"><div class="cd-num">32</div><div class="cd-lbl">Min</div></div>
+      </div>
+      <div class="call-cta">Reserve Your Spot</div>
+    </div>
+
+    <!-- ══ AI BRIEF ══ -->
+    <div>
+      <div class="section-header">
+        <div class="section-title">Today's Market Brief</div>
+        <div class="section-sub">Our analysts' take — updated daily</div>
+      </div>
+      <div class="brief-grid">
+        <div class="brief-card">
+          <div class="brief-emoji">📈</div>
+          <div class="brief-headline">Semiconductor Rally</div>
+          <div class="brief-detail">NVDA leads on Blackwell demand. Supply chain checks confirm sustained momentum into Q4.</div>
+        </div>
+        <div class="brief-card">
+          <div class="brief-emoji">🏦</div>
+          <div class="brief-headline">Fed Pivot Incoming</div>
+          <div class="brief-detail">2 cuts expected this year. Tech multiples re-rate as rates compress — we're positioned.</div>
+        </div>
+        <div class="brief-card">
+          <div class="brief-emoji">⚡</div>
+          <div class="brief-headline">Energy Headwinds</div>
+          <div class="brief-detail">OPEC+ uncertainty + DXY strength. We rotated out of XLE last week — timing proved right.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MARKET COMMENTARY ══ -->
+    <div>
+      <div class="section-header">
+        <div class="section-title">Analyst Commentary</div>
+        <div class="section-sub">Our thinking, in full</div>
+      </div>
+      <div class="commentary-grid">
+
+        <!-- Post 1 — visible -->
+        <div class="post-card">
+          <div class="post-meta">
+            <div class="avatar">M</div>
+            <div>
+              <div class="analyst-name">Markus Vance</div>
+              <div class="analyst-role">Lead Analyst</div>
+            </div>
+            <div class="post-date">Oct 24, 2023</div>
+            <div class="post-tag">Macro</div>
+          </div>
+          <div class="post-title">The Fed's Pivot and What it Means for Tech Momentum</div>
+          <div class="post-body">Market volatility is expected to decrease as macro indicators stabilise. We are currently positioned for a sustained rally in the semiconductor sector. Expect key support levels to hold throughout the quarter...</div>
+        </div>
+
+        <!-- Post 2 — locked -->
+        <div class="post-card locked">
+          <div class="post-inner">
+            <div class="post-meta">
+              <div class="avatar">E</div>
+              <div>
+                <div class="analyst-name">Elena Vance</div>
+                <div class="analyst-role">Senior Analyst</div>
+              </div>
+              <div class="post-date">Oct 22, 2023</div>
+              <div class="post-tag">Consumer</div>
+            </div>
+            <div class="post-title">Consumer Spending Resilience: A Deep Dive</div>
+            <div class="post-body">Despite inflationary pressures, high-end consumer spending remains robust. We're seeing strong performance in luxury retail and travel sectors...</div>
+          </div>
+          <div class="lock-overlay">
+            <div class="lock-icon">🔒</div>
+            <div class="lock-title">Members only</div>
+            <div class="lock-sub">Upgrade to read the full analysis</div>
+            <div class="lock-btn">Unlock All Commentary</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// No selection needed — this is a full page mockup
+</script>
+</body>
+</html>

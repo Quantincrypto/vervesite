@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verve – Dashboard v2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #080d1a; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; padding: 24px; }
+
+  /*
+    Palette:
+    #01F9C6  Bright Teal  — ONE key number only (inception return)
+    #60a5fa  Light Blue   — secondary accents, links, labels, badges
+    #93c5fd  Pale Blue    — muted highlights, icons
+    #22c55e  Green        — positive monthly gains
+    #e2e8f0  White        — body text
+    #7a8ab0  Slate        — muted text
+  */
+
+  h1 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .lead { color: #7a8ab0; font-size: 12px; margin-bottom: 24px; }
+
+  .page { background: #0d1425; border: 1px solid #1e2d4a; border-radius: 18px; overflow: hidden; max-width: 860px; margin: 0 auto; }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #060e1e 0%, #0a1828 60%, #060e1e 100%);
+    border-bottom: 1px solid #1e2d4a;
+    padding: 36px 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(96,165,250,.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: #60a5fa; /* light blue */
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .hero-eyebrow::before { content: ''; width: 20px; height: 1px; background: #60a5fa; }
+  .hero-title { font-size: 34px; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 8px; }
+  .hero-title span { color: #01F9C6; } /* teal on the ONE key phrase */
+  .hero-sub { font-size: 13px; color: #7a8ab0; margin-bottom: 24px; max-width: 480px; line-height: 1.65; }
+
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-stat .val { font-size: 26px; font-weight: 800; line-height: 1; }
+  .hero-stat .val.teal  { color: #01F9C6; } /* inception return — teal */
+  .hero-stat .val.green { color: #22c55e; } /* monthly gain — green */
+  .hero-stat .val.blue  { color: #93c5fd; } /* other stats — pale blue */
+  .hero-stat .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #7a8ab0; margin-top: 4px; }
+
+  .hero-cta { margin-top: 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: #01F9C6; color: #060e1e; font-size: 12px; font-weight: 800; padding: 10px 22px; border-radius: 8px; text-transform: uppercase; letter-spacing: .08em; border: none; cursor: pointer; white-space: nowrap; }
+  .btn-ghost { font-size: 12px; font-weight: 600; color: #60a5fa; }
+  .badge-proof { font-size: 10px; color: #7a8ab0; background: #111827; border: 1px solid #1e2d4a; border-radius: 6px; padding: 3px 9px; }
+
+  /* ── Verified strip ── */
+  .verified-strip { background: #060e1e; border-bottom: 1px solid #1e2d4a; padding: 9px 40px; display: flex; align-items: center; gap: 8px; }
+  .verified-dot { width: 6px; height: 6px; border-radius: 50%; background: #60a5fa; flex-shrink: 0; } /* blue dot */
+  .verified-text { font-size: 10px; font-weight: 600; color: #5F8A8B; }
+  .verified-text strong { color: #93c5fd; font-weight: 700; } /* pale blue */
+  .vsep { color: #1e2d4a; margin: 0 6px; }
+
+  /* ── Wins ticker ── */
+  .wins-strip { background: #060e1e; border-bottom: 1px solid #1e2d4a; padding: 10px 40px; }
+  .wins-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .wins-label { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5F8A8B; margin-right: 4px; }
+  .win-pill { display: flex; align-items: center; gap: 5px; }
+  .win-sym { font-size: 11px; font-weight: 800; color: #e2e8f0; }
+  .win-ret { font-size: 11px; font-weight: 700; color: #22c55e; } /* green for gains */
+  .win-sep { color: #243060; }
+
+  /* ── Page body ── */
+  .page-body { padding: 32px 40px; display: flex; flex-direction: column; gap: 28px; }
+
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .section-title { font-size: 16px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .section-title::before { content: ''; width: 3px; height: 16px; background: #60a5fa; border-radius: 2px; display: block; } /* blue accent bar */
+  .section-sub { font-size: 11px; color: #7a8ab0; }
+
+  /* ── Chart card ── */
+  .chart-card { background: #111827; border: 1px solid #1e2d4a; border-radius: 12px; padding: 20px; }
+  .chart-kpis { display: flex; gap: 28px; margin-bottom: 16px; flex-wrap: wrap; }
+  .ckpi .val { font-size: 20px; font-weight: 800; }
+  .ckpi .lbl { font-size: 9px; color: #7a8ab0; text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
+  svg.chart { width: 100%; height: 80px; }
+
+  /* ── Live call ── */
+  .call-card { background: linear-gradient(135deg, #0a1828, #080f1e); border: 1px solid rgba(96,165,250,.2); border-radius: 12px; padding: 18px 20px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .call-badge { background: #ef4444; color: #fff; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; }
+  .call-info { flex: 1; }
+  .call-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .call-date { font-size: 11px; color: #7a8ab0; }
+  .call-countdown { display: flex; gap: 8px; }
+  .cd-unit { background: #111827; border: 1px solid #1e2d4a; border-radius: 7px; padding: 6px 10px; text-align: center; min-width: 44px; }
+  .cd-num { font-size: 16px; font-weight: 800; color: #60a5fa; line-height: 1; } /* blue countdown */
+  .cd-lbl { font-size: 8px; color: #7a8ab0; text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+  .call-cta { background: #01F9C6; color: #060e1e; font-size: 10px; font-weight: 800; padding: 8px 16px; border-radius: 7px; text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; flex-shrink: 0; }
+
+  /* ── AI Brief ── */
+  .brief-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .brief-card { background: #111827; border: 1px solid #1e2d4a; border-radius: 10px; padding: 14px; }
+  .brief-emoji { font-size: 18px; margin-bottom: 6px; }
+  .brief-headline { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .brief-detail { font-size: 11px; color: #7a8ab0; line-height: 1.55; }
+  .brief-tag { display: inline-block; font-size: 9px; font-weight: 700; color: #60a5fa; margin-top: 8px; } /* blue tag */
+
+  /* ── Commentary ── */
+  .commentary-grid { display: flex; flex-direction: column; gap: 12px; }
+  .post-card { background: #111827; border: 1px solid #1e2d4a; border-radius: 12px; padding: 18px 20px; transition: border-color .2s; }
+  .post-card:hover { border-color: rgba(96,165,250,.3); }
+  .post-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: #1e2d4a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #93c5fd; flex-shrink: 0; border: 1px solid #243060; }
+  .analyst-name { font-size: 12px; font-weight: 700; color: #e2e8f0; }
+  .analyst-role { font-size: 9px; color: #5F8A8B; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+  .post-date { margin-left: auto; font-size: 10px; color: #5F8A8B; }
+  .post-tag { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #60a5fa; background: rgba(96,165,250,.08); border: 1px solid rgba(96,165,250,.15); padding: 2px 8px; border-radius: 4px; } /* blue tag */
+  .post-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .post-body { font-size: 12px; color: #7a8ab0; line-height: 1.65; }
+
+  /* Locked post */
+  .post-card.locked { position: relative; }
+  .post-card.locked .post-inner { filter: blur(4px); pointer-events: none; user-select: none; opacity: .4; }
+  .lock-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .lock-icon { font-size: 18px; }
+  .lock-title { font-size: 12px; font-weight: 700; color: #fff; }
+  .lock-sub { font-size: 11px; color: #7a8ab0; }
+  .lock-btn { background: #01F9C6; color: #060e1e; font-size: 10px; font-weight: 800; padding: 6px 16px; border-radius: 6px; text-transform: uppercase; letter-spacing: .07em; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<h1>Dashboard — Teal + Light Blue Balance</h1>
+<p class="lead">Teal reserved for the one number that matters most. Light blue (#60a5fa) carries secondary accents throughout.</p>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Verve Capital · Est. 2023</div>
+    <div class="hero-title">We find the trades.<br>You <span>capture the gains.</span></div>
+    <div class="hero-sub">An active investment fund built on systematic research, proprietary algorithms, and decades of combined market experience.</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="val teal">+142.8%</div><div class="lbl">Return Since Inception</div></div>
+      <div class="hero-stat"><div class="val green">+12.4%</div><div class="lbl">This Month</div></div>
+      <div class="hero-stat"><div class="val blue">14,292</div><div class="lbl">Active Members</div></div>
+      <div class="hero-stat"><div class="val blue">3+</div><div class="lbl">Years Track Record</div></div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-primary">See Our Full Portfolio</button>
+      <div class="btn-ghost">Already a member? Sign in →</div>
+      <div class="badge-proof">🔒 14,292 members trust our picks</div>
+    </div>
+  </div>
+
+  <!-- VERIFIED -->
+  <div class="verified-strip">
+    <div class="verified-dot"></div>
+    <div class="verified-text">
+      <strong>Track record verified</strong> since Jan 2023
+      <span class="vsep">·</span>
+      Performance calculated on real positions
+      <span class="vsep">·</span>
+      Updated weekly
+    </div>
+  </div>
+
+  <!-- WINS -->
+  <div class="wins-strip">
+    <div class="wins-row">
+      <span class="wins-label">Recent wins</span>
+      <div class="win-pill"><span class="win-sym">TSLA</span><span class="win-ret">+112.8%</span></div>
+      <span class="win-sep">·</span>
+      <div class="win-pill"><span class="win-sym">NVDA</span><span class="win-ret">+82.4%</span></div>
+      <span class="win-sep">·</span>
+      <div class="win-pill"><span class="win-sym">AAPL</span><span class="win-ret">+24.5%</span></div>
+      <span class="win-sep">·</span>
+      <div class="win-pill"><span class="win-sym">MSFT</span><span class="win-ret">+35.2%</span></div>
+      <span class="win-sep">·</span>
+      <div class="win-pill"><span class="win-sym">AMZN</span><span class="win-ret">+12.6%</span></div>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- CHART -->
+    <div>
+      <div class="section-header">
+        <div class="section-title">Portfolio Performance</div>
+        <div class="section-sub">Since inception · Jan 2023</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-kpis">
+          <div class="ckpi"><div class="val" style="color:#01F9C6">+142.8%</div><div class="lbl">Total Return</div></div>
+          <div class="ckpi"><div class="val" style="color:#22c55e">+12.4%</div><div class="lbl">This Month</div></div>
+          <div class="ckpi"><div class="val" style="color:#93c5fd">$142,850</div><div class="lbl">Portfolio Value</div></div>
+        </div>
+        <svg class="chart" viewBox="0 0 800 80" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#60a5fa" stop-opacity=".18"/>
+              <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 76 L67 68 L133 72 L200 55 L267 59 L333 43 L400 47 L467 28 L533 35 L600 16 L667 23 L733 8 L800 4 L800 80 L0 80Z" fill="url(#cg)"/>
+          <!-- Blue line with teal tip to draw the eye to the latest value -->
+          <path d="M0 76 L67 68 L133 72 L200 55 L267 59 L333 43 L400 47 L467 28 L533 35 L600 16 L667 23 L733 8 L800 4" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+          <circle cx="800" cy="4" r="4" fill="#01F9C6"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- LIVE CALL -->
+    <div class="call-card">
+      <div class="call-badge">● Live Soon</div>
+      <div class="call-info">
+        <div class="call-title">Global Strategy Session</div>
+        <div class="call-date">Members only · 14,292 joining</div>
+      </div>
+      <div class="call-countdown">
+        <div class="cd-unit"><div class="cd-num">02</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-unit"><div class="cd-num">14</div><div class="cd-lbl">Hrs</div></div>
+        <div class="cd-unit"><div class="cd-num">32</div><div class="cd-lbl">Min</div></div>
+      </div>
+      <div class="call-cta">Reserve Your Spot</div>
+    </div>
+
+    <!-- AI BRIEF -->
+    <div>
+      <div class="section-header">
+        <div class="section-title">Today's Market Brief</div>
+        <div class="section-sub">Our analysts' take · updated daily</div>
+      </div>
+      <div class="brief-grid">
+        <div class="brief-card">
+          <div class="brief-emoji">📈</div>
+          <div class="brief-headline">Semiconductor Rally</div>
+          <div class="brief-detail">NVDA leads on Blackwell demand. Supply chain checks confirm sustained momentum into Q4.</div>
+          <div class="brief-tag">→ We're positioned long</div>
+        </div>
+        <div class="brief-card">
+          <div class="brief-emoji">🏦</div>
+          <div class="brief-headline">Fed Pivot Incoming</div>
+          <div class="brief-detail">2 cuts expected this year. Tech multiples re-rate as rates compress.</div>
+          <div class="brief-tag">→ Bullish on growth</div>
+        </div>
+        <div class="brief-card">
+          <div class="brief-emoji">⚡</div>
+          <div class="brief-headline">Energy Headwinds</div>
+          <div class="brief-detail">OPEC+ uncertainty + DXY strength. We rotated out of XLE last week.</div>
+          <div class="brief-tag">→ Reduced exposure</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMENTARY -->
+    <div>
+      <div class="section-header">
+        <div class="section-title">Analyst Commentary</div>
+        <div class="section-sub">Our thinking, in full</div>
+      </div>
+      <div class="commentary-grid">
+
+        <div class="post-card">
+          <div class="post-meta">
+            <div class="avatar">M</div>
+            <div>
+              <div class="analyst-name">Markus Vance</div>
+              <div class="analyst-role">Lead Analyst</div>
+            </div>
+            <div class="post-date">Oct 24, 2023</div>
+            <div class="post-tag">Macro</div>
+          </div>
+          <div class="post-title">The Fed's Pivot and What it Means for Tech Momentum</div>
+          <div class="post-body">Market volatility is expected to decrease as macro indicators stabilise. We are currently positioned for a sustained rally in the semiconductor sector...</div>
+        </div>
+
+        <div class="post-card locked">
+          <div class="post-inner">
+            <div class="post-meta">
+              <div class="avatar">E</div>
+              <div>
+                <div class="analyst-name">Elena Vance</div>
+                <div class="analyst-role">Senior Analyst</div>
+              </div>
+              <div class="post-date">Oct 22, 2023</div>
+              <div class="post-tag">Consumer</div>
+            </div>
+            <div class="post-title">Consumer Spending Resilience: A Deep Dive</div>
+            <div class="post-body">Despite inflationary pressures, high-end consumer spending remains robust. We're seeing strong performance in luxury retail...</div>
+          </div>
+          <div class="lock-overlay">
+            <div class="lock-icon">🔒</div>
+            <div class="lock-title">Members only</div>
+            <div class="lock-sub">Upgrade to read the full analysis</div>
+            <div class="lock-btn">Unlock All Commentary</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

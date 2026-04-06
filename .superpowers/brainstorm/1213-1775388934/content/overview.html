@@ -1,0 +1,63 @@
+<h2>Verve — Conversion & UX Redesign</h2>
+<p class="subtitle">Here's what I found in the codebase. Reviewing the current state before we design improvements.</p>
+
+<div class="section">
+  <h3>What the app is today</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;">
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;">
+      <div class="label">Stack</div>
+      <p style="margin:8px 0 0;font-size:14px;">React + TypeScript + Vite + Tailwind + Framer Motion</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;">
+      <div class="label">Monetisation</div>
+      <p style="margin:8px 0 0;font-size:14px;">£30/month via Whop — upgrade button opens external link</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;">
+      <div class="label">Roles</div>
+      <p style="margin:8px 0 0;font-size:14px;">Free / Paid / Admin</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;">
+      <div class="label">AI SDK</div>
+      <p style="margin:8px 0 0;font-size:14px;color:#f59e0b;">@google/genai installed but <strong>never used</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Biggest conversion gaps I spotted</h3>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:10px;">
+      <span style="color:#ef4444;font-size:18px;flex-shrink:0;">✗</span>
+      <div>
+        <strong style="font-size:14px;">One generic overlay, used everywhere</strong>
+        <p style="margin:4px 0 0;font-size:13px;opacity:0.7;">Every locked item shows the same "Paid members only" card. No context, no personalisation.</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:10px;">
+      <span style="color:#ef4444;font-size:18px;flex-shrink:0;">✗</span>
+      <div>
+        <strong style="font-size:14px;">No free trial — Endowment Effect completely missed</strong>
+        <p style="margin:4px 0 0;font-size:13px;opacity:0.7;">Users go directly from Free → £30/month with no "try before you buy" moment.</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:10px;">
+      <span style="color:#ef4444;font-size:18px;flex-shrink:0;">✗</span>
+      <div>
+        <strong style="font-size:14px;">No micro-conversions — single cliff edge</strong>
+        <p style="margin:4px 0 0;font-size:13px;opacity:0.7;">No watchlist, no lesson completion, no alerts — nothing to build commitment before the payment ask.</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:10px;">
+      <span style="color:#ef4444;font-size:18px;flex-shrink:0;">✗</span>
+      <div>
+        <strong style="font-size:14px;">Notification bell, Search, AI SDK — all unused</strong>
+        <p style="margin:4px 0 0;font-size:13px;opacity:0.7;">The bell icon, search icon, and Gemini SDK are wired up but do nothing. Wasted engagement hooks.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>What we're about to design</h3>
+  <p style="opacity:0.7;font-size:14px;margin-top:8px;">Conversion layer upgrades, new functionality, and design polish — all mapped to your 5 tactics. I'll ask you a few questions to nail the scope before we design anything.</p>
+</div>

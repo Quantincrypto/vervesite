@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(npx vite:*)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(bash:*)",
+      "Bash(git -C \"/c/Users/User/Documents/projectfund\" status)",
+      "Bash(git -C \"/c/Users/User/Documents/projectfund\" log --oneline -3)",
+      "Bash(git -C \"/c/Users/User/Documents/projectfund\" show --name-only HEAD)",
+      "Bash(git -C /c/Users/User/Documents/projectfund add docs/superpowers/plans/2026-04-05-verve-conversion-redesign.md)",
+      "Bash(git -C /c/Users/User/Documents/projectfund commit -m \"docs: add Verve conversion redesign implementation plan\")",
+      "Bash(git -C /c/Users/User/Documents/projectfund checkout -b feat/conversion-redesign)",
+      "Bash(git -C /c/Users/User/Documents/projectfund log --oneline -3)",
+      "Bash(npx vitest:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node:*)",
+      "Bash(git:*)",
+      "Bash(npm test:*)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(scripts/start-server.sh:*)",
+      "Bash(cat \"C:/Users/User/Documents/projectfund/.superpowers/brainstorm/\"*/state/server-info)",
+      "Bash(cat \"C:/Users/User/Documents/projectfund/.superpowers/brainstorm/1213-1775388934/state/\"*)",
+      "Bash(unzip -l stitch.zip)",
+      "Bash(unzip -o stitch.zip -d stitch_extracted/)"
+    ]
+  }
+}

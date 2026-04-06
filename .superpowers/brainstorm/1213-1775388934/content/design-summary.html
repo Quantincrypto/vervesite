@@ -1,0 +1,132 @@
+<h2>Full Design Summary — Verve Conversion Redesign</h2>
+<p class="subtitle">Everything we're building. Review this and confirm before I write the spec.</p>
+
+<div class="section">
+  <h3>Conversion Strategy</h3>
+  <div style="background:rgba(0,184,217,0.06);border:1px solid rgba(0,184,217,0.15);border-radius:12px;padding:16px;margin-top:10px;">
+    <p style="color:#e2e8f0;font-size:13px;margin:0;line-height:1.8;"><strong style="color:#00b8d9;">Aspirational Locked Room</strong> — No free trial. Portfolio picks and report content are permanently locked. Free users see performance numbers, sector data, and story titles — enough to create strong desire without giving away the alpha. Upgrade prompts are contextual (value + social proof), never generic.</p>
+  </div>
+</div>
+
+<div class="section">
+  <h3>What's changing — by area</h3>
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">🔒</span>
+        <strong style="color:#e2e8f0;font-size:14px;">Upgrade Overlays (all screens)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>Replace generic "Paid members only" with contextual overlays per item</li>
+        <li>Show specific value: <em>"Unlock this NVDA report"</em> not <em>"Paid members only"</em></li>
+        <li>Social proof on every prompt: <em>"47 members read this today"</em></li>
+        <li>Sidebar widget: progress bar showing <em>"2 of 7 features unlocked"</em></li>
+      </ul>
+    </div>
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">📊</span>
+        <strong style="color:#e2e8f0;font-size:14px;">Portfolio (aspirational tease)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>Performance numbers + chart always visible (+142.8%, +12.4% this month)</li>
+        <li>Holdings table rows blurred — returns visible (+112.8%), tickers hidden</li>
+        <li>Overlay: <em>"3 positions generating +82–112% returns. See the exact tickers."</em></li>
+      </ul>
+    </div>
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">📑</span>
+        <strong style="color:#e2e8f0;font-size:14px;">Reports (title tease, content locked)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>Report cards fully readable — title, sector, description all visible</li>
+        <li>No full-card blur — cards look clickable and enticing</li>
+        <li>Clicking triggers contextual upgrade overlay</li>
+      </ul>
+    </div>
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">👋</span>
+        <strong style="color:#e2e8f0;font-size:14px;">Onboarding (new — appears once after first login)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>3-step modal: experience level → sectors of interest → investment goal</li>
+        <li>Dashboard shows personalised section headers after completion</li>
+        <li>Builds identity investment — the app feels built for them</li>
+      </ul>
+    </div>
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">⭐</span>
+        <strong style="color:#e2e8f0;font-size:14px;">Watchlist (new free feature)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>Free users add any ticker — see price + daily % change</li>
+        <li>"Analysis" button on each ticker is locked — triggers upgrade overlay</li>
+        <li>Appears as a widget on the Dashboard</li>
+      </ul>
+    </div>
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">🎓</span>
+        <strong style="color:#e2e8f0;font-size:14px;">Education (lesson streaks)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>Completed lessons get green tick — progress tracked</li>
+        <li>Streak counter: <em>"3-day learning streak"</em></li>
+        <li>Locked lessons show title + one-line tease of content</li>
+      </ul>
+    </div>
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">✦</span>
+        <strong style="color:#e2e8f0;font-size:14px;">AI Market Brief (new — Dashboard widget)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>Gemini-powered — fetches top 3 financial stories of the day</li>
+        <li>Sector performance leaderboard (best → worst, bar chart)</li>
+        <li>Free feature — drives daily return habit</li>
+        <li>Bottom CTA: <em>"See how these affect our portfolio and algo signals →"</em></li>
+      </ul>
+    </div>
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">🤖</span>
+        <strong style="color:#e2e8f0;font-size:14px;">Algorithms (new paid section)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>New nav item: Algorithms</li>
+        <li>Admin publishes algos with name, description, live signal, hit rate, 30d return</li>
+        <li>Paid members: see full signal (ticker, entry, target, stop)</li>
+        <li>Free members: see name + hit rate — signal blurred with targeted overlay</li>
+        <li>Admin panel gets new "Algorithms" tab</li>
+      </ul>
+    </div>
+
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="background:#1e293b;padding:4px 8px;border-radius:6px;font-size:16px;">🔔</span>
+        <strong style="color:#e2e8f0;font-size:14px;">Notifications + Search (wired up)</strong>
+      </div>
+      <ul style="color:#94a3b8;font-size:13px;margin:0;padding-left:18px;line-height:1.9;">
+        <li>Bell icon opens slide-in notifications panel (new reports, call reminders, AI brief)</li>
+        <li>Search overlay (Cmd+K) — searches reports, education, tickers — locked results show PAID badge</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div style="margin-top:20px;padding:16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);border-radius:12px;">
+  <p style="margin:0;font-size:13px;color:#94a3b8;"><strong style="color:#22c55e;">If this all looks right</strong> — reply "yes" in the terminal and I'll write the full spec document, then we move to the implementation plan.</p>
+</div>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VERVE CAPITAL // NEO-TOKYO TERMINAL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#e291ff",
+                      "surface-dim": "#0a0e14",
+                      "primary-dim": "#00eabb",
+                      "secondary-container": "#a0077b",
+                      "surface-container-lowest": "#000000",
+                      "on-surface": "#f1f3fc",
+                      "surface-container-highest": "#20262f",
+                      "error-container": "#9f0519",
+                      "on-primary-container": "#005b47",
+                      "tertiary": "#e69dff",
+                      "secondary-dim": "#fc64ca",
+                      "on-error-container": "#ffa8a3",
+                      "on-tertiary": "#5b057b",
+                      "surface-container-low": "#0f141a",
+                      "tertiary-container": "#dd8bfb",
+                      "on-primary-fixed-variant": "#00644f",
+                      "primary-container": "#00fcca",
+                      "on-primary-fixed": "#004535",
+                      "on-tertiary-container": "#4c0068",
+                      "secondary-fixed-dim": "#ffaadb",
+                      "on-secondary-fixed": "#67004e",
+                      "on-background": "#f1f3fc",
+                      "primary": "#a8ffe1",
+                      "on-surface-variant": "#a8abb3",
+                      "surface-container": "#151a21",
+                      "surface": "#0a0e14",
+                      "on-error": "#490006",
+                      "primary-fixed": "#00f9c7",
+                      "tertiary-fixed-dim": "#d483f2",
+                      "tertiary-dim": "#ce7eec",
+                      "inverse-on-surface": "#51555c",
+                      "surface-bright": "#262c36",
+                      "surface-tint": "#a8ffe1",
+                      "background": "#0a0e14",
+                      "secondary-fixed": "#ffbfe2",
+                      "on-secondary-fixed-variant": "#990076",
+                      "inverse-primary": "#006c55",
+                      "inverse-surface": "#f8f9ff",
+                      "outline-variant": "#44484f",
+                      "on-tertiary-fixed": "#2d003f",
+                      "on-tertiary-fixed-variant": "#5e0b7e",
+                      "surface-container-high": "#1b2028",
+                      "error-dim": "#d7383b",
+                      "on-primary": "#00654f",
+                      "surface-variant": "#20262f",
+                      "on-secondary": "#440032",
+                      "outline": "#72757d",
+                      "error": "#ff716c",
+                      "on-secondary-container": "#ffdfee",
+                      "secondary": "#fc64ca",
+                      "primary-fixed-dim": "#00eabb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Space Grotesk"],
+                      "body": ["Inter"],
+                      "label": ["Space Grotesk"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-sm { text-shadow: 0 0 10px rgba(0, 252, 202, 0.5); }
+        .glow-primary { filter: drop-shadow(0 0 8px rgba(168, 255, 225, 0.4)); }
+        .tech-grid {
+            background-image: linear-gradient(rgba(68, 72, 79, 0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(68, 72, 79, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .clip-corner {
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 tech-grid min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-[#0a0e14] fixed top-0 w-full z-[100] border-b-0">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#a8ffe1]" data-icon="grid_view">grid_view</span>
+<h1 class="text-lg font-bold tracking-widest text-[#a8ffe1] font-['Space_Grotesk'] tracking-tight uppercase">VERVE CAPITAL 資本</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#44484f] hover:text-[#fc64ca] transition-colors" data-icon="sensors">sensors</span>
+</div>
+</div>
+<div class="bg-gradient-to-r from-transparent via-[#44484f]/20 to-transparent h-[1px]"></div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-lg mx-auto">
+<!-- Hero Section -->
+<section class="mb-12 relative">
+<div class="absolute -top-4 -left-2 text-primary/10 font-headline text-8xl font-black select-none pointer-events-none">
+                VERVE
+            </div>
+<div class="relative z-10">
+<div class="flex items-baseline gap-2 mb-1">
+<span class="text-primary text-xs font-label tracking-[0.2em]">[SYSTEM_OPERATIONAL]</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-headline font-bold tracking-tighter text-on-surface uppercase leading-none">
+                    VERVE CAPITAL <span class="text-primary-container glow-sm">資本</span>
+</h2>
+<div class="mt-8 flex items-end justify-between border-l-2 border-primary/30 pl-4 py-2">
+<div>
+<p class="text-[10px] font-label text-outline uppercase tracking-widest mb-1">Return Since Inception</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-headline font-bold text-primary-container glow-sm">+142.8%</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="trending_up" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] font-label text-secondary bg-secondary/10 px-2 py-0.5 border border-secondary/20 uppercase">Core_Alpha</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Performance Section -->
+<section class="mb-12">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<div class="w-1 h-4 bg-primary"></div>
+<h3 class="font-headline font-bold uppercase tracking-wider text-sm">Portfolio Performance 資産</h3>
+</div>
+<span class="text-[10px] font-label text-outline">[SEC_PORT: A-01]</span>
+</div>
+<!-- Sleek Minimal Chart -->
+<div class="relative h-48 w-full bg-surface-container-low border border-outline-variant/10 p-4 overflow-hidden clip-corner">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #44484f 1px, transparent 0); background-size: 16px 16px;"></div>
+<!-- Chart Line Simulation -->
+<svg class="w-full h-full drop-shadow-[0_0_8px_rgba(0,252,202,0.3)]" viewbox="0 0 400 150">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#00fcca;stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:#00fcca;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,120 Q50,110 80,90 T150,95 T220,60 T300,70 T400,30 L400,150 L0,150 Z" fill="url(#chartGradient)"></path>
+<path d="M0,120 Q50,110 80,90 T150,95 T220,60 T300,70 T400,30" fill="none" stroke="#00fcca" stroke-linecap="round" stroke-width="2"></path>
+<!-- Current Point -->
+<circle class="animate-pulse" cx="400" cy="30" fill="#00fcca" r="4"></circle>
+</svg>
+<div class="absolute top-4 right-4 flex flex-col items-end">
+<span class="text-[10px] font-label text-primary/50">LIVE_TICKER</span>
+<span class="text-xs font-headline text-primary glow-sm font-bold">$4,821,092.42</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-0.5 mt-0.5">
+<div class="bg-surface-container-high p-4 flex flex-col">
+<span class="text-[9px] font-label text-outline uppercase mb-1">Total Return</span>
+<span class="text-sm font-headline font-bold text-primary">+34.2%</span>
+</div>
+<div class="bg-surface-container-high p-4 flex flex-col">
+<span class="text-[9px] font-label text-outline uppercase mb-1">This Month</span>
+<span class="text-sm font-headline font-bold text-secondary">+8.4%</span>
+</div>
+<div class="bg-surface-container-high p-4 flex flex-col">
+<span class="text-[9px] font-label text-outline uppercase mb-1">Volatility</span>
+<span class="text-sm font-headline font-bold text-on-surface">12.2</span>
+</div>
+</div>
+</section>
+<!-- Market Brief Section -->
+<section class="mb-8">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<div class="w-1 h-4 bg-secondary"></div>
+<h3 class="font-headline font-bold uppercase tracking-wider text-sm">Market Brief 洞察</h3>
+</div>
+<button class="text-[10px] font-label text-primary hover:text-secondary transition-colors underline underline-offset-4 uppercase">View Full Terminal</button>
+</div>
+<div class="space-y-4">
+<!-- News Item 1 -->
+<div class="group relative bg-surface-container border-l border-primary/20 hover:border-primary p-4 transition-all duration-300">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline font-bold text-sm tracking-tight group-hover:text-primary transition-colors">SEMICONDUCTOR RALLY</h4>
+<span class="text-[10px] font-label text-primary bg-primary/10 px-2 py-0.5 border border-primary/20">[LONG: ロング]</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Global demand surge for AI chips drives record-breaking quarterly yields across major Asian foundries.</p>
+<div class="mt-3 flex items-center justify-between opacity-50 text-[9px] font-label uppercase">
+<span>Source: V-Net Terminal</span>
+<span>08:42 UTC</span>
+</div>
+<!-- Corner Brackets -->
+<div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-outline-variant/30"></div>
+</div>
+<!-- News Item 2 -->
+<div class="group relative bg-surface-container border-l border-secondary/20 hover:border-secondary p-4 transition-all duration-300">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline font-bold text-sm tracking-tight group-hover:text-secondary transition-colors">LIQUIDITY SHIFT</h4>
+<span class="text-[10px] font-label text-secondary bg-secondary/10 px-2 py-0.5 border border-secondary/20">[BULLISH: 強気]</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Decentralized liquidity pools show increased depth as institutional capital rotates into high-risk assets.</p>
+<div class="mt-3 flex items-center justify-between opacity-50 text-[9px] font-label uppercase">
+<span>Source: Chain Analytics</span>
+<span>07:15 UTC</span>
+</div>
+<!-- Corner Brackets -->
+<div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-outline-variant/30"></div>
+</div>
+<!-- News Item 3 -->
+<div class="group relative bg-surface-container border-l border-tertiary/20 hover:border-tertiary p-4 transition-all duration-300">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline font-bold text-sm tracking-tight group-hover:text-tertiary transition-colors">SECURITY PROTOCOL</h4>
+<span class="text-[10px] font-label text-outline_variant bg-outline_variant/10 px-2 py-0.5 border border-outline_variant/20">[STABLE: 安定]</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">System-wide audit completed. Smart contract integrity verified across all managed portfolios.</p>
+<div class="mt-3 flex items-center justify-between opacity-50 text-[9px] font-label uppercase">
+<span>Source: Audit Core</span>
+<span>04:30 UTC</span>
+</div>
+<!-- Corner Brackets -->
+<div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-outline-variant/30"></div>
+</div>
+</div>
+</section>
+<!-- System Status Footer (Visual Touch) -->
+<div class="border-t border-outline-variant/20 pt-8 mt-12 flex justify-between items-center opacity-30">
+<div class="flex flex-col">
+<span class="text-[8px] font-label uppercase tracking-widest">Operator Session</span>
+<span class="text-[10px] font-label">ID: 8829-X-TERMINAL</span>
+</div>
+<div class="flex gap-4">
+<div class="w-1.5 h-1.5 bg-primary animate-pulse"></div>
+<div class="w-1.5 h-1.5 bg-secondary"></div>
+<div class="w-1.5 h-1.5 bg-tertiary"></div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 px-4 pb-safe bg-[#0a0e14]/90 backdrop-blur-xl z-50 border-t-0 shadow-[0_-4px_20px_rgba(0,255,204,0.1)]">
+<a class="flex flex-col items-center justify-center text-[#00fcca] bg-[#00fcca]/10 rounded-0 border-t-2 border-[#00fcca] px-2 py-1 shadow-[inset_0_0_8px_rgba(0,255,204,0.3)] transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="terminal">terminal</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase font-bold">Dashboard 主</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44484f] px-2 py-1 hover:text-[#fc64ca] transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase font-bold">Portfolio 資産</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44484f] px-2 py-1 hover:text-[#fc64ca] transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="monitoring">monitoring</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase font-bold">Insights 洞察</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44484f] px-2 py-1 hover:text-[#fc64ca] transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person_pincode">person_pin</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase font-bold">Profile ユーザー</span>
+</a>
+<div class="absolute top-0 left-0 w-full border-t border-[#44484f]/20"></div>
+</nav>
+</body></html>
