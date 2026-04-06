@@ -1,69 +1,97 @@
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
 @import "tailwindcss";
 @source "./**/*.{ts,tsx}";
 @source "../index.html";
 
 @theme {
-  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  
-  --color-page-bg: #0a0f1e;
-  --color-card-bg: #111827;
-  --color-sidebar-bg: #1e2a45;
-  --color-primary-cyan: #00b8d9;
-  --color-accent-hover: #0077a8;
-  --color-border-divider: #243060;
-  --color-text-primary: #f4f6fb;
-  --color-text-muted: #7a8ab0;
-  --color-text-emphasis: #ffffff;
+  /* Fonts */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* Neo-Terminal palette — primary tokens */
+  --color-surface:            #0a0e14;
+  --color-surface-low:        #0f141a;
+  --color-surface-container:  #151a21;
+  --color-surface-high:       #1b2028;
+  --color-surface-highest:    #20262f;
+  --color-outline:            #44484f;
+  --color-on-surface:         #f1f3fc;
+  --color-on-surface-variant: #a8abb3;
+  --color-primary:            #a8ffe1;
+  --color-primary-container:  #00fcca;
+  --color-secondary:          #fc64ca;
+  --color-tertiary:           #e69dff;
+
+  /* Legacy aliases — keep these so Reports/Education/Chat views don't break */
+  --color-page-bg:         #0a0e14;
+  --color-card-bg:         #151a21;
+  --color-sidebar-bg:      #0f141a;
+  --color-primary-cyan:    #00fcca;
+  --color-accent-hover:    #00eabb;
+  --color-border-divider:  #44484f;
+  --color-text-primary:    #f1f3fc;
+  --color-text-muted:      #a8abb3;
+  --color-text-emphasis:   #f1f3fc;
 }
 
 @layer base {
   body {
-    @apply bg-page-bg text-text-primary font-sans antialiased;
+    @apply bg-surface text-on-surface font-sans antialiased;
+    background-image:
+      linear-gradient(rgba(68,72,79,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(68,72,79,.08) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }
 
 @layer utilities {
+  /* Neo-Terminal utilities */
+  .clip-corner {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .glow-primary {
+    text-shadow: 0 0 20px rgba(0, 252, 202, 0.4);
+  }
+  .glow-chart {
+    filter: drop-shadow(0 0 8px rgba(0, 252, 202, 0.25));
+  }
+  .btn-glow {
+    box-shadow: inset 0 0 8px rgba(0, 255, 204, 0.3);
+  }
+  .dot-grid {
+    background-image: radial-gradient(circle at 2px 2px, rgba(68,72,79,.15) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+  .corner-bracket::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid rgba(68,72,79,.3);
+    border-right: 1px solid rgba(68,72,79,.3);
+  }
+
+  /* Keep old utilities that other views still use */
   .blur-overlay {
     @apply backdrop-blur-md bg-page-bg/70;
   }
-  
   .skeleton-shimmer {
     @apply relative overflow-hidden bg-card-bg;
   }
-  
   .skeleton-shimmer::after {
     @apply absolute inset-0 -translate-x-full;
     content: "";
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.05),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent);
     animation: shimmer 2s infinite;
   }
 }
 
 @keyframes shimmer {
-  100% {
-    transform: translateX(100%);
-  }
+  100% { transform: translateX(100%); }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-page-bg;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-border-divider rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-text-muted;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0e14; }
+::-webkit-scrollbar-thumb { background: #44484f; }
+::-webkit-scrollbar-thumb:hover { background: #a8abb3; }
