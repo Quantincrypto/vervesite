@@ -17,6 +17,7 @@ import { CHART_DATA, SP500_DATA, MOCK_COMMENTARY, MOCK_REPORTS, MOCK_CALLS, MOCK
 import { cn } from '../lib/cn';
 import { UpgradeOverlay } from '../components/UpgradeOverlay';
 import { Skeleton } from '../components/Skeleton';
+import { FundScorecard } from '../components/FundScorecard';
 
 type TimeRange = '1M' | '3M' | 'YTD' | 'MAX';
 
@@ -199,36 +200,8 @@ export const DashboardView = ({ user, commentary }: { user: User; commentary: Co
         </div>
       </section>
 
-      {/* ── 3. RECENT WINS ── */}
-      <section>
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-1 h-4 bg-primary-container" />
-            <h3 className="font-headline text-xs font-bold uppercase tracking-wider text-on-surface">
-              RECENT WINS
-            </h3>
-          </div>
-          <span className="font-headline text-[9px] text-outline tracking-widest">[VERIFIED]</span>
-        </div>
-        <div className="bg-surface-low border border-outline/10 p-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="font-headline text-[8px] font-bold tracking-[.15em] uppercase text-outline">[CLOSED_POS]</span>
-          {[
-            { sym: 'TSLA', ret: '+112.8%' },
-            { sym: 'NVDA', ret: '+82.4%'  },
-            { sym: 'AAPL', ret: '+24.5%'  },
-            { sym: 'MSFT', ret: '+35.2%'  },
-            { sym: 'AMZN', ret: '+12.6%'  },
-          ].map(({ sym, ret }, i, arr) => (
-            <React.Fragment key={sym}>
-              <span className="font-headline text-xs font-bold">
-                <span className="text-on-surface">{sym}</span>
-                <span className="text-primary-container ml-1">{ret}</span>
-              </span>
-              {i < arr.length - 1 && <span className="text-outline/40">·</span>}
-            </React.Fragment>
-          ))}
-        </div>
-      </section>
+      {/* ── 3. FUND SCORECARD ── */}
+      <FundScorecard />
 
       {/* ── 4. LIVE CALL COUNTDOWN ── */}
       {(() => {
