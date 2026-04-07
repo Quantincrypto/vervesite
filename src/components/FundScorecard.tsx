@@ -2,6 +2,10 @@ import { useFundStats } from '../hooks/useFundStats';
 import { Skeleton } from './Skeleton';
 import { cn } from '../lib/cn';
 
+function fmt(n: number, prefix = ''): string {
+  return `${n >= 0 ? prefix : ''}${n}%`;
+}
+
 function StatCell({
   value,
   sublabel,
@@ -47,9 +51,6 @@ function MetricCell({ name, description }: { name: string; description: string }
 
 export function FundScorecard() {
   const { stats, loading, error } = useFundStats();
-
-  const fmt = (n: number, prefix = '') =>
-    `${n >= 0 ? prefix : ''}${n}%`;
 
   return (
     <section>
@@ -110,7 +111,7 @@ export function FundScorecard() {
           ) : (
             <>
               <p className="font-headline text-3xl font-bold text-primary-container leading-none">
-                {error ? '—' : `+${stats!.alpha}%`}
+                {error ? '—' : fmt(stats!.alpha, '+')}
               </p>
               <span className="font-headline text-[8px] font-bold tracking-[.12em] uppercase bg-primary-container text-[#004535] px-3 py-0.5 mt-2">
                 per year above S&amp;P
