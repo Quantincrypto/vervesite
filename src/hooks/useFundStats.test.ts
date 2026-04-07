@@ -1,4 +1,4 @@
-import { renderHook, waitFor, act } from '@testing-library/react';
+import { renderHook, waitFor } from '@testing-library/react';
 import { useFundStats } from './useFundStats';
 
 test('returns loading true initially', () => {
