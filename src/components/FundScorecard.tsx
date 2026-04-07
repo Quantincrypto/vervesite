@@ -90,13 +90,13 @@ export function FundScorecard() {
         <MetricCell name="CAGR" description="Annualised return" />
         <StatCell
           loading={loading}
-          value={error ? '—' : fmt(stats!.verveCAGR, '+')}
+          value={!stats || error ? '—' : fmt(stats.verveCAGR, '+')}
           sublabel="per year"
           variant="teal"
         />
         <StatCell
           loading={loading}
-          value={error ? '—' : fmt(stats!.sp500CAGR, '+')}
+          value={!stats || error ? '—' : fmt(stats.sp500CAGR, '+')}
           sublabel="per year"
           variant="grey"
         />
@@ -111,7 +111,7 @@ export function FundScorecard() {
           ) : (
             <>
               <p className="font-headline text-3xl font-bold text-primary-container leading-none">
-                {error ? '—' : fmt(stats!.alpha, '+')}
+                {!stats || error ? '—' : fmt(stats.alpha, '+')}
               </p>
               <span className="font-headline text-[8px] font-bold tracking-[.12em] uppercase bg-primary-container text-[#004535] px-3 py-0.5 mt-2">
                 per year above S&amp;P
@@ -126,13 +126,13 @@ export function FundScorecard() {
         <MetricCell name="Max Drawdown" description="Worst peak-to-trough" />
         <StatCell
           loading={loading}
-          value={error ? '—' : `${stats!.maxDrawdown}%`}
+          value={!stats || error ? '—' : `${stats.maxDrawdown}%`}
           sublabel="controlled risk"
           variant="pink"
         />
         <StatCell
           loading={loading}
-          value={error ? '—' : `${stats!.sp500MaxDrawdown}%`}
+          value={!stats || error ? '—' : `${stats.sp500MaxDrawdown}%`}
           sublabel="benchmark"
           variant="grey"
         />
@@ -143,13 +143,13 @@ export function FundScorecard() {
         <MetricCell name="Sharpe Ratio" description="Risk-adjusted return" />
         <StatCell
           loading={loading}
-          value={error ? '—' : String(stats!.sharpe)}
+          value={!stats || error ? '—' : String(stats.sharpe)}
           sublabel="annualised"
           variant="teal"
         />
         <StatCell
           loading={loading}
-          value={error ? '—' : String(stats!.sp500Sharpe)}
+          value={!stats || error ? '—' : String(stats.sp500Sharpe)}
           sublabel="annualised"
           variant="grey"
         />
