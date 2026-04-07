@@ -33,7 +33,7 @@ export function computeSharpe(data: { value: number }[]): number {
   }
   const mean = monthlyReturns.reduce((a, b) => a + b, 0) / monthlyReturns.length;
   const variance =
-    monthlyReturns.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / monthlyReturns.length;
+    monthlyReturns.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (monthlyReturns.length - 1);
   const stdDev = Math.sqrt(variance);
   if (stdDev === 0) return 0;
   return parseFloat(((mean / stdDev) * Math.sqrt(12)).toFixed(2));
