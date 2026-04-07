@@ -7,13 +7,12 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   PieChart,
   Pie,
   Cell,
 } from 'recharts';
-import { User, CommentaryPost } from '../types';
-import { CHART_DATA, SP500_DATA, MOCK_COMMENTARY, MOCK_REPORTS, MOCK_CALLS, MOCK_HOLDINGS } from '../data';
+import { User } from '../types';
+import { CHART_DATA, SP500_DATA, MOCK_CALLS, MOCK_HOLDINGS } from '../data';
 import { cn } from '../lib/cn';
 import { UpgradeOverlay } from '../components/UpgradeOverlay';
 import { Skeleton } from '../components/Skeleton';
@@ -36,7 +35,7 @@ function buildChartData(range: TimeRange) {
   }));
 }
 
-export const DashboardView = ({ user, commentary }: { user: User; commentary: CommentaryPost[] }) => {
+export const DashboardView = ({ user }: { user: User }) => {
   const [timeRange, setTimeRange] = useState<TimeRange>('MAX');
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -301,109 +300,7 @@ export const DashboardView = ({ user, commentary }: { user: User; commentary: Co
         </div>
       </section>
 
-      {/* ── 6. RESEARCH & COMMENTARY ── */}
-      <section>
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-1 h-4 bg-primary-container" />
-            <h3 className="font-headline text-xs font-bold uppercase tracking-wider text-on-surface">
-              RESEARCH & COMMENTARY
-            </h3>
-          </div>
-          <span className="font-headline text-[9px] text-outline tracking-widest">[SEC_BRIEF: B-02]</span>
-        </div>
-        <div className="space-y-2">
-          {/* Commentary post 1 — always visible */}
-          {commentary.slice(0, 1).map((post) => (
-            <div key={post.id} className="bg-surface-container border-l-2 border-l-primary/20 hover:border-l-primary-container p-4 relative corner-bracket transition-colors">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-surface-high border border-primary/20 flex items-center justify-center font-headline font-bold text-xs text-primary-container flex-shrink-0">
-                  {post.author[0]}
-                </div>
-                <div>
-                  <p className="font-headline text-xs font-bold text-on-surface">{post.author}</p>
-                  <p className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-outline">Lead Analyst</p>
-                </div>
-                <span className="ml-auto font-headline text-[9px] text-outline">{post.date}</span>
-                <span className="font-headline text-[9px] font-bold uppercase tracking-widest text-primary-container bg-primary-container/10 border border-primary-container/15 px-2 py-0.5">Macro</span>
-              </div>
-              <h4 className="font-headline text-sm font-bold uppercase tracking-tight text-on-surface mb-2">{post.title}</h4>
-              <p className="text-xs text-on-surface-variant leading-relaxed">{post.content}</p>
-            </div>
-          ))}
-
-          {/* First report — always visible */}
-          {MOCK_REPORTS.slice(0, 1).map((report) => (
-            <div key={report.id} className="bg-surface-container border-l-2 border-l-primary/20 hover:border-l-primary-container p-4 relative corner-bracket transition-colors">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-headline text-[9px] font-bold uppercase tracking-widest text-tertiary bg-tertiary/10 border border-tertiary/15 px-2 py-0.5">{report.sector}</span>
-                <span className="font-headline text-[9px] text-outline">{report.date}</span>
-              </div>
-              <h4 className="font-headline text-sm font-bold uppercase tracking-tight text-on-surface mb-2">{report.company}</h4>
-              <p className="text-xs text-on-surface-variant leading-relaxed">{report.description}</p>
-            </div>
-          ))}
-
-          {/* Remaining posts — paid/admin only */}
-          {user.role !== 'Free' && commentary.slice(1).map((post) => (
-            <div key={post.id} className="bg-surface-container border-l-2 border-l-primary/20 hover:border-l-primary-container p-4 relative corner-bracket transition-colors">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-surface-high border border-primary/20 flex items-center justify-center font-headline font-bold text-xs text-primary-container flex-shrink-0">
-                  {post.author[0]}
-                </div>
-                <div>
-                  <p className="font-headline text-xs font-bold text-on-surface">{post.author}</p>
-                  <p className="font-headline text-[8px] font-bold tracking-[.12em] uppercase text-outline">Analyst</p>
-                </div>
-                <span className="ml-auto font-headline text-[9px] text-outline">{post.date}</span>
-              </div>
-              <h4 className="font-headline text-sm font-bold uppercase tracking-tight text-on-surface mb-2">{post.title}</h4>
-              <p className="text-xs text-on-surface-variant leading-relaxed">{post.content}</p>
-            </div>
-          ))}
-          {user.role !== 'Free' && MOCK_REPORTS.slice(1).map((report) => (
-            <div key={report.id} className="bg-surface-container border-l-2 border-l-primary/20 hover:border-l-primary-container p-4 relative corner-bracket transition-colors">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-headline text-[9px] font-bold uppercase tracking-widest text-tertiary bg-tertiary/10 border border-tertiary/15 px-2 py-0.5">{report.sector}</span>
-                <span className="font-headline text-[9px] text-outline">{report.date}</span>
-              </div>
-              <h4 className="font-headline text-sm font-bold uppercase tracking-tight text-on-surface mb-2">{report.company}</h4>
-              <p className="text-xs text-on-surface-variant leading-relaxed">{report.description}</p>
-            </div>
-          ))}
-
-          {/* Locked: remaining commentary + reports — free users only */}
-          {user.role === 'Free' && (commentary.length > 1 || MOCK_REPORTS.length > 1) && (
-            <div className="relative">
-              <div className="bg-surface-container border-l-2 border-l-primary/10 p-4 relative corner-bracket opacity-30 blur-sm pointer-events-none select-none">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 bg-surface-high border border-outline/20 flex-shrink-0" />
-                  <div>
-                    <div className="w-24 h-2.5 bg-surface-high" />
-                    <div className="w-16 h-2 bg-surface-high/60 mt-1" />
-                  </div>
-                </div>
-                <div className="w-3/4 h-3 bg-surface-high mb-2" />
-                <div className="space-y-1.5">
-                  <div className="w-full h-2 bg-surface-high/60" />
-                  <div className="w-5/6 h-2 bg-surface-high/60" />
-                  <div className="w-4/6 h-2 bg-surface-high/60" />
-                </div>
-              </div>
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                <p className="font-headline text-[9px] font-bold tracking-[.15em] uppercase text-outline">[ACCESS_DENIED]</p>
-                <p className="font-headline text-sm font-bold uppercase text-on-surface">MEMBERS ONLY</p>
-                <p className="text-xs text-on-surface-variant">Upgrade to read all research & commentary</p>
-                <button type="button" className="font-headline text-[9px] font-bold tracking-[.1em] uppercase bg-primary-container text-[#004535] px-4 py-2 btn-glow mt-1">
-                  UNLOCK_RESEARCH
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ── 7. PORTFOLIO ALLOCATION ── */}
+      {/* ── 6. PORTFOLIO ALLOCATION ── */}
       <section>
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2">

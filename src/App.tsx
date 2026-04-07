@@ -157,7 +157,7 @@ export default function App() {
 
   const renderView = () => {
     switch (currentView) {
-      case 'Dashboard': return <DashboardView user={user} commentary={commentary} />;
+      case 'Dashboard': return <DashboardView user={user} />;
       case 'Reports': return <ReportsView user={user} reports={reports} />;
       case 'Algorithms': return <AlgorithmsView user={user} algorithms={algorithms} />;
       case 'Education': return <EducationView user={user} posts={education} />;
@@ -171,7 +171,7 @@ export default function App() {
           setNextCall={(updated: LiveCall) => setCalls(calls.map(c => c.id === updated.id ? updated : c))}
         />
       );
-      default: return <DashboardView user={user} commentary={commentary} />;
+      default: return <DashboardView user={user} />;
     }
   };
 
